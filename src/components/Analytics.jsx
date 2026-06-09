@@ -145,12 +145,16 @@ export default function Analytics() {
     .sort((a, b) => a.exam.localeCompare(b.exam))
 
   // --- Study Hours Over Time (line chart, weekly, Mon-Sun) ---
-  function getMonday(d) {
-    const dt = new Date(d)
+  function getMonday(dateStr) {
+    const parts = dateStr.split('T')[0].split('-')
+    const dt = new Date(+parts[0], +parts[1] - 1, +parts[2])
     const day = dt.getDay()
     const diff = day === 0 ? -6 : 1 - day
     dt.setDate(dt.getDate() + diff)
-    return dt.toISOString().split('T')[0]
+    const y = dt.getFullYear()
+    const m = String(dt.getMonth() + 1).padStart(2, '0')
+    const d = String(dt.getDate()).padStart(2, '0')
+    return `${y}-${m}-${d}`
   }
 
   const sessionsByWeek = {}
@@ -194,20 +198,27 @@ export default function Analytics() {
 
   const totalMins = sessions.reduce((sum, s) => sum + s.duration_minutes, 0)
 
-  const todayStr = new Date().toISOString().split('T')[0]
+  function toLocalDate(isoStr) {
+    const d = new Date(isoStr)
+    const y = d.getFullYear()
+    const m = String(d.getMonth() + 1).padStart(2, '0')
+    const dd = String(d.getDate()).padStart(2, '0')
+    return `${y}-${m}-${dd}`
+  }
+
+  const todayStr = toLocalDate(new Date().toISOString())
   const todayMins = sessions
-    .filter((s) => s.created_at?.startsWith(todayStr))
+    .filter((s) => toLocalDate(s.created_at) === todayStr)
     .reduce((sum, s) => sum + s.duration_minutes, 0)
 
   const allDaysSorted = sessions
-    .map((s) => s.created_at?.split('T')[0])
-    .filter(Boolean)
+    .map((s) => toLocalDate(s.created_at))
     .sort()
   const firstDay = allDaysSorted[0]
   let totalDaysSpan = 1
   if (firstDay) {
-    const start = new Date(firstDay)
-    start.setHours(0, 0, 0, 0)
+    const parts = firstDay.split('-')
+    const start = new Date(+parts[0], +parts[1] - 1, +parts[2])
     const now = new Date()
     now.setHours(0, 0, 0, 0)
     totalDaysSpan = Math.max(1, Math.round((now - start) / (1000 * 60 * 60 * 24)) + 1)
@@ -225,8 +236,8 @@ export default function Analytics() {
   // --- PR: best single day ---
   const minsByDay = {}
   sessions.forEach((s) => {
-    const day = s.created_at?.split('T')[0]
-    if (day) minsByDay[day] = (minsByDay[day] || 0) + s.duration_minutes
+    const day = toLocalDate(s.created_at)
+    minsByDay[day] = (minsByDay[day] || 0) + s.duration_minutes
   })
   const prMins = Math.max(0, ...Object.values(minsByDay))
   const prDay = Object.entries(minsByDay).find(([, v]) => v === prMins)?.[0]
@@ -237,7 +248,7 @@ export default function Analytics() {
   for (let i = 13; i >= 0; i--) {
     const d = new Date()
     d.setDate(d.getDate() - i)
-    const key = d.toISOString().split('T')[0]
+    const key = toLocalDate(d.toISOString())
     const mins = minsByDay[key] || 0
     dailyData.push({
       day: `${DAY_LABELS[d.getDay() === 0 ? 6 : d.getDay() - 1]} ${formatDate(key)}`,
