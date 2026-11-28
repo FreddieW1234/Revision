@@ -1,5 +1,5 @@
 import { useStore } from '../data/store'
-import { Card, PageTitle, Empty, Bar as ProgressBar, useTheme } from './ui'
+import { Card, PageHeader, Empty, Bar as ProgressBar, useTheme } from './ui'
 import { paperScore } from '../lib/scores'
 import { chartHex, tone } from '../lib/colors'
 import { isoDate, addDays, mondayOf, fmtDay, fmtMinutes, parseDate } from '../lib/dates'
@@ -20,23 +20,22 @@ import {
 
 const round1 = (n) => Math.round(n * 10) / 10
 
-function ChartCard({ title, subtitle, children }) {
+function ChartCard({ title, subtitle, children, className = '', i = 0 }) {
   return (
-    <Card className="p-4">
-      <h3 className="text-sm font-semibold text-gray-200">{title}</h3>
-      {subtitle && <p className="text-xs text-gray-500 mt-0.5 mb-3">{subtitle}</p>}
-      {!subtitle && <div className="mb-3" />}
-      {children}
+    <Card reveal i={i} glow className={`p-5 sm:p-6 ${className}`}>
+      <h3 className="font-display text-[17px] font-semibold text-ink">{title}</h3>
+      {subtitle && <p className="text-[13px] text-muted mt-1">{subtitle}</p>}
+      <div className="mt-5">{children}</div>
     </Card>
   )
 }
 
-function Stat({ label, value, sub }) {
+function Stat({ label, value, sub, i }) {
   return (
-    <Card className="p-4">
-      <p className="text-[11px] uppercase tracking-wide text-gray-500 font-semibold">{label}</p>
-      <p className="text-2xl font-bold text-white mt-1">{value}</p>
-      {sub && <p className="text-xs text-gray-500 mt-0.5">{sub}</p>}
+    <Card reveal i={i} glow lift className="p-5">
+      <p className="text-[11.5px] uppercase tracking-[0.09em] text-subtle font-semibold">{label}</p>
+      <p className="font-display text-[2rem] leading-tight font-bold text-ink mt-2 tabular-nums">{value}</p>
+      {sub && <p className="text-[12.5px] text-muted mt-1">{sub}</p>}
     </Card>
   )
 }
@@ -44,16 +43,18 @@ function Stat({ label, value, sub }) {
 export default function Analytics() {
   const { data, index } = useStore()
   const theme = useTheme()
-  const ink = theme === 'light' ? '#64748b' : '#9ca3af'
-  const grid = theme === 'light' ? '#e2e8f0' : '#1f2937'
+  const ink = theme === 'light' ? '#7c8aa0' : '#6b7a93'
+  const grid = theme === 'light' ? 'rgba(15,27,46,0.07)' : 'rgba(148,170,210,0.09)'
   const tooltipStyle = {
-    backgroundColor: theme === 'light' ? '#ffffff' : '#111827',
-    border: `1px solid ${theme === 'light' ? '#e2e8f0' : '#374151'}`,
-    borderRadius: 8,
+    backgroundColor: theme === 'light' ? 'rgba(255,255,255,0.96)' : 'rgba(12,21,38,0.96)',
+    border: `1px solid ${theme === 'light' ? 'rgba(15,27,46,0.1)' : 'rgba(148,170,210,0.18)'}`,
+    borderRadius: 12,
     fontSize: 12,
-    color: theme === 'light' ? '#334155' : '#e5e7eb',
+    padding: '8px 12px',
+    color: theme === 'light' ? '#0f1b2e' : '#e9eef7',
+    boxShadow: '0 16px 40px -20px rgba(0,0,0,0.35)',
   }
-  const axis = { stroke: ink, fontSize: 11, tickLine: false, axisLine: false }
+  const axis = { stroke: ink, fontSize: 11.5, tickLine: false, axisLine: false }
 
   const sessions = data.study_sessions
   const totalMins = sessions.reduce((s, x) => s + x.duration_minutes, 0)
@@ -125,12 +126,12 @@ export default function Analytics() {
 
   return (
     <div>
-      <PageTitle>Analytics</PageTitle>
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-        <Stat label="Total studied" value={fmtMinutes(totalMins)} sub={`${sessions.length} sessions`} />
-        <Stat label="Last 7 days" value={fmtMinutes(last7)} />
-        <Stat label="Papers marked" value={`${scored.length}/${data.past_papers.length}`} />
-        <Stat label="Average paper" value={avgScore != null ? `${avgScore}%` : '—'} sub="on questions marked" />
+      <PageHeader eyebrow="How it's going" title="Analytics" subtitle="Where your time goes, how ready each module is, and which topics cost you the most marks." />
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <Stat i={0} label="Total studied" value={fmtMinutes(totalMins)} sub={`${sessions.length} sessions`} />
+        <Stat i={1} label="Last 7 days" value={fmtMinutes(last7)} />
+        <Stat i={2} label="Papers marked" value={`${scored.length}/${data.past_papers.length}`} />
+        <Stat i={3} label="Average paper" value={avgScore != null ? `${avgScore}%` : '—'} sub="on questions marked" />
       </div>
 
       <div className="grid lg:grid-cols-2 gap-4">
@@ -154,7 +155,7 @@ export default function Analytics() {
           )}
         </ChartCard>
 
-        <ChartCard title="Topic readiness" subtitle="Share of topics with full notes, and rated Strong">
+        <ChartCard i={1} title="Topic readiness" subtitle="Share of topics with full notes, and rated Strong">
           <div className="space-y-4">
             {topicModules.map((m) => {
               const all = data.topics.filter((t) => t.module_id === m.id)
@@ -163,7 +164,7 @@ export default function Analytics() {
               return (
                 <div key={m.id} style={tone(m.colour)}>
                   <p className="tone-text text-sm font-semibold mb-1.5">
-                    {moduleLabel(m)} <span className="text-xs text-gray-500 font-normal">· {all.length} topics</span>
+                    {moduleLabel(m)} <span className="text-xs text-muted font-normal">· {all.length} topics</span>
                   </p>
                   <div className="grid grid-cols-2 gap-4">
                     <ProgressBar value={full} colour="emerald" label="Notes full" />
@@ -203,7 +204,7 @@ export default function Analytics() {
           )}
         </ChartCard>
 
-        <ChartCard title="Past-paper scores over time" subtitle="% of marks on the questions you marked">
+        <ChartCard i={1} title="Past-paper scores over time" subtitle="% of marks on the questions you marked">
           {scoreData.length === 0 ? (
             <Empty>Enter marks for a past paper's questions to see this.</Empty>
           ) : (

@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { useStore } from '../data/store'
-import { Card, Chip, Checkbox, PageTitle, Bar, Empty, btn, inputCls } from './ui'
+import { Card, Chip, Checkbox, PageHeader, Bar, Empty, FilterPill, IconButton, Icon, btn, inputCls } from './ui'
 import { COVERAGE_COLOURS, CONFIDENCE_COLOURS, tone } from '../lib/colors'
 import { isoDate, fmtDay } from '../lib/dates'
+import { moduleLabel } from '../lib/examShift'
 
 const COVERAGE = ['Full', 'Partial', 'Missing', 'Not taught yet']
 const CONFIDENCE = [null, 'Low', 'OK', 'Strong']
@@ -11,7 +12,7 @@ const FILTERS = [
   { id: 'gaps', label: 'Missing / Partial', test: (t) => t.notes_coverage === 'Missing' || t.notes_coverage === 'Partial' },
   { id: 'low', label: 'Low confidence', test: (t) => t.confidence === 'Low' },
   { id: 'unrated', label: 'Not rated', test: (t) => !t.confidence },
-  { id: 'priority', label: 'High priority', test: (t, n) => n >= 2 },
+  { id: 'priority', label: '★ High priority', test: (t, n) => n >= 2 },
 ]
 
 const next = (list, v) => list[(list.indexOf(v) + 1) % list.length]
@@ -31,83 +32,113 @@ export default function Topics() {
   const toggle = (id) => setActive((a) => (a.includes(id) ? a.filter((x) => x !== id) : [...a, id]))
 
   const modules = index.modules.filter((m) => data.topics.some((t) => t.module_id === m.id))
+  const priorityCount = data.topics.filter((t) => paperCount(t) >= 2).length
 
   return (
     <div>
-      <PageTitle>Topics</PageTitle>
+      <PageHeader
+        eyebrow={`${data.topics.length} topics · ${priorityCount} high priority`}
+        title="Topics"
+        subtitle="Tap a chip to update your notes coverage or confidence. ★ marks topics that come up in two or more past papers."
+      />
 
-      <div className="flex flex-wrap gap-2 mb-3">
-        {['all', ...modules.map((m) => m.id)].map((id) => {
-          const m = index.moduleById.get(id)
-          const on = moduleFilter === id
+      {/* Module overview */}
+      <div className="grid sm:grid-cols-3 gap-4 mb-10">
+        {modules.map((m, i) => {
+          const all = data.topics.filter((t) => t.module_id === m.id)
+          const full = all.filter((t) => t.notes_coverage === 'Full').length
+          const strong = all.filter((t) => t.confidence === 'Strong').length
+          const on = moduleFilter === m.id
           return (
-            <button
-              key={id}
-              onClick={() => setModuleFilter(id)}
-              style={tone(m?.colour || 'indigo')}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer border ${
-                on ? 'tone-chip tone-border' : 'border-gray-800 text-gray-400 hover:text-gray-200'
-              }`}
+            <Card
+              key={m.id}
+              reveal
+              i={i}
+              glow
+              lift
+              as="button"
+              onClick={() => setModuleFilter(on ? 'all' : m.id)}
+              style={tone(m.colour)}
+              className={`p-5 text-left cursor-pointer ${on ? 'tone-border ring-4 ring-[color-mix(in_srgb,var(--c)_12%,transparent)]' : ''}`}
             >
-              {m ? m.key : 'All modules'}
-            </button>
+              <div className="flex items-center justify-between mb-4">
+                <span className="flex items-center gap-2">
+                  <span className="tone-dot w-2.5 h-2.5 rounded-full" />
+                  <span className="font-display text-lg font-bold text-ink">{moduleLabel(m)}</span>
+                </span>
+                <span className="text-[12px] text-muted">{all.length} topics</span>
+              </div>
+              <div className="space-y-3">
+                <Bar value={full / (all.length || 1)} colour="emerald" label="Notes full" right={`${full}/${all.length}`} />
+                <Bar value={strong / (all.length || 1)} colour={m.colour} label="Rated Strong" right={`${strong}/${all.length}`} />
+              </div>
+            </Card>
           )
         })}
       </div>
-      <div className="flex flex-wrap gap-2 mb-6">
+
+      {/* Filters */}
+      <div className="flex flex-wrap items-center gap-2 mb-10" data-reveal="">
+        <FilterPill active={moduleFilter === 'all'} onClick={() => setModuleFilter('all')}>
+          All modules
+        </FilterPill>
+        {modules.map((m) => (
+          <FilterPill key={m.id} colour={m.colour} active={moduleFilter === m.id} onClick={() => setModuleFilter(moduleFilter === m.id ? 'all' : m.id)}>
+            {moduleLabel(m)}
+          </FilterPill>
+        ))}
+        <span className="w-px h-6 bg-line-strong mx-1 hidden sm:block" />
         {FILTERS.map((f) => (
-          <button
-            key={f.id}
-            onClick={() => toggle(f.id)}
-            className={`px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer border ${
-              active.includes(f.id) ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-gray-700 text-gray-400 hover:text-gray-200'
-            }`}
-          >
+          <FilterPill key={f.id} active={active.includes(f.id)} onClick={() => toggle(f.id)}>
             {f.label}
-          </button>
+          </FilterPill>
         ))}
         {active.length > 0 && (
-          <button onClick={() => setActive([])} className="text-xs text-gray-500 underline cursor-pointer">
+          <button onClick={() => setActive([])} className="btn btn-ghost btn-sm">
             Clear
           </button>
         )}
       </div>
 
-      <div className="space-y-8">
+      <div className="space-y-16">
         {modules
           .filter((m) => moduleFilter === 'all' || m.id === moduleFilter)
           .map((m) => {
             const all = data.topics.filter((t) => t.module_id === m.id)
             const shown = all.filter(pass)
             const weeks = [...new Set(shown.map((t) => t.week || '—'))].sort(weekSort)
-            const full = all.filter((t) => t.notes_coverage === 'Full').length
-            const strong = all.filter((t) => t.confidence === 'Strong').length
             return (
               <section key={m.id} style={tone(m.colour)}>
-                <div className="flex items-baseline justify-between gap-2 mb-2">
-                  <h3 className="tone-text text-lg font-bold">
-                    {m.key} <span className="text-sm text-gray-400 font-medium">{m.name}</span>
-                  </h3>
-                  <span className="text-xs text-gray-500">{all.length} topics</span>
+                <div className="flex items-end justify-between gap-3 mb-6" data-reveal="">
+                  <div>
+                    <p className="eyebrow plain tone-text!">{m.code}</p>
+                    <h2 className="font-display text-2xl md:text-3xl font-bold text-ink mt-1">{m.name}</h2>
+                  </div>
+                  <span className="text-[13px] text-muted shrink-0">
+                    {shown.length} of {all.length}
+                  </span>
                 </div>
-                <div className="grid grid-cols-2 gap-4 mb-4">
-                  <Bar value={full / (all.length || 1)} colour="emerald" label={`Notes full · ${full}/${all.length}`} />
-                  <Bar value={strong / (all.length || 1)} colour={m.colour} label={`Strong · ${strong}/${all.length}`} />
-                </div>
-                {!shown.length && <Empty>No topics match these filters.</Empty>}
-                <div className="space-y-4">
-                  {weeks.map((w) => (
-                    <div key={w}>
-                      <p className="text-[11px] uppercase tracking-wide font-semibold text-gray-500 mb-1.5">Week {w}</p>
-                      <div className="space-y-2">
-                        {shown
-                          .filter((t) => (t.week || '—') === w)
-                          .map((t) => (
-                            <TopicRow key={t.id} topic={t} papers={paperCount(t)} />
+                {!shown.length && (
+                  <Card>
+                    <Empty icon="topics">No {moduleLabel(m)} topics match these filters.</Empty>
+                  </Card>
+                )}
+                <div className="space-y-8">
+                  {weeks.map((w) => {
+                    const list = shown.filter((t) => (t.week || '—') === w)
+                    return (
+                      <div key={w}>
+                        <p className="text-[12px] uppercase tracking-[0.09em] font-semibold text-subtle mb-3" data-reveal="">
+                          Week {w}
+                        </p>
+                        <div className="grid lg:grid-cols-2 gap-3">
+                          {list.map((t, i) => (
+                            <TopicCard key={t.id} topic={t} papers={paperCount(t)} i={i} />
                           ))}
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    )
+                  })}
                 </div>
                 <AddTopic module={m} />
               </section>
@@ -118,7 +149,7 @@ export default function Topics() {
   )
 }
 
-function TopicRow({ topic, papers }) {
+function TopicCard({ topic, papers, i }) {
   const { update, remove } = useStore()
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState(topic)
@@ -126,7 +157,7 @@ function TopicRow({ topic, papers }) {
 
   if (editing) {
     return (
-      <Card className="p-3 space-y-2">
+      <Card className="pop-in p-4 space-y-2.5 lg:col-span-2">
         <input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} className={`${inputCls} w-full`} />
         <div className="flex gap-2">
           <input value={draft.week || ''} onChange={(e) => setDraft({ ...draft, week: e.target.value })} placeholder="Week" className={`${inputCls} w-24`} />
@@ -150,11 +181,8 @@ function TopicRow({ topic, papers }) {
           <button onClick={() => setEditing(false)} className={btn.ghost}>
             Cancel
           </button>
-          <button
-            onClick={() => window.confirm(`Delete "${topic.name}"?`) && remove('topics', topic.id)}
-            className={`${btn.danger} ml-auto`}
-          >
-            Delete
+          <button onClick={() => window.confirm(`Delete "${topic.name}"?`) && remove('topics', topic.id)} className={`${btn.danger} ml-auto`}>
+            <Icon name="trash" size={15} /> Delete
           </button>
         </div>
       </Card>
@@ -162,53 +190,56 @@ function TopicRow({ topic, papers }) {
   }
 
   return (
-    <Card className="px-3 py-2.5">
+    <Card reveal i={i} glow className="p-4 sm:p-5 flex flex-col">
       <div className="flex items-start justify-between gap-2">
-        <p className="text-sm text-white leading-snug">{topic.name}</p>
-        <button
+        <p className="text-[15px] font-medium text-ink leading-snug">{topic.name}</p>
+        <IconButton
+          icon="pencil"
+          label="Edit"
+          size={15}
+          className="-mr-2 -mt-1.5"
           onClick={() => {
             setDraft(topic)
             setEditing(true)
           }}
-          className="text-gray-600 hover:text-indigo-400 cursor-pointer text-sm px-1"
-          title="Edit"
-        >
-          ✎
-        </button>
+        />
       </div>
-      <div className="flex flex-wrap items-center gap-1.5 mt-2">
+      <div className="flex flex-wrap items-center gap-1.5 mt-3">
         <Chip
           colour={COVERAGE_COLOURS[topic.notes_coverage]}
           onClick={() => update('topics', topic.id, { notes_coverage: next(COVERAGE, topic.notes_coverage) })}
           title="Notes coverage – tap to change"
         >
-          Notes: {topic.notes_coverage}
+          Notes · {topic.notes_coverage}
         </Chip>
         <Chip
           colour={topic.confidence ? CONFIDENCE_COLOURS[topic.confidence] : 'gray'}
           onClick={() => update('topics', topic.id, { confidence: next(CONFIDENCE, topic.confidence ?? null) })}
           title="Confidence – tap to change"
         >
-          {topic.confidence ? `Confidence: ${topic.confidence}` : 'Rate confidence'}
+          {topic.confidence ? `Confidence · ${topic.confidence}` : 'Rate confidence'}
         </Chip>
         {papers >= 2 && (
-          <Chip colour="orange" title={`Appears in ${papers} past papers`}>
-            ★ High priority · {papers} papers
+          <Chip colour="orange" icon="star" title={`Appears in ${papers} past papers`}>
+            {papers} papers
           </Chip>
         )}
-        {papers === 1 && <span className="text-[11px] text-gray-500">in 1 paper</span>}
+        {papers === 1 && <span className="text-[12px] text-subtle ml-1">in 1 paper</span>}
       </div>
-      {topic.gap_note && <p className="text-xs text-gray-400 mt-2 leading-relaxed">{topic.gap_note}</p>}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-xs text-gray-400">
-        <label className="flex items-center gap-1.5 cursor-pointer">
-          <Checkbox checked={topic.practised} onChange={(v) => update('topics', topic.id, { practised: v })} label="Practised" />
+      {topic.gap_note && (
+        <p className="text-[13px] text-muted mt-3 leading-relaxed bg-surface-2 border border-line rounded-xl px-3 py-2">{topic.gap_note}</p>
+      )}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mt-auto pt-4 text-[13px] text-muted">
+        <label className="flex items-center gap-2 cursor-pointer" style={tone('emerald')}>
+          <Checkbox checked={topic.practised} onChange={(v) => update('topics', topic.id, { practised: v })} label="Practised" size={20} />
           Practised
         </label>
-        <span>
-          Reviewed: {topic.last_reviewed ? fmtDay(topic.last_reviewed) : 'never'}
+        <span className="flex items-center gap-2">
+          <Icon name="clock" size={14} className="text-subtle" />
+          {topic.last_reviewed ? `Reviewed ${fmtDay(topic.last_reviewed, { weekday: false })}` : 'Not reviewed'}
           {topic.last_reviewed !== today && (
-            <button onClick={() => update('topics', topic.id, { last_reviewed: today })} className="ml-2 text-indigo-400 cursor-pointer">
-              today
+            <button onClick={() => update('topics', topic.id, { last_reviewed: today })} className="text-accent font-semibold cursor-pointer hover:underline">
+              Today
             </button>
           )}
         </span>
@@ -247,14 +278,14 @@ function AddTopic({ module }) {
 
   if (!open)
     return (
-      <button onClick={() => setOpen(true)} className="mt-3 text-xs text-gray-500 hover:text-gray-300 cursor-pointer">
-        + Add a {module.key} topic
+      <button onClick={() => setOpen(true)} className="btn btn-ghost btn-sm mt-5 -ml-3">
+        <Icon name="plus" size={15} /> Add a {moduleLabel(module)} topic
       </button>
     )
   return (
-    <form onSubmit={add} className="flex flex-wrap gap-2 mt-3">
+    <form onSubmit={add} className="pop-in flex flex-wrap gap-2 mt-5">
       <input autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="Topic name" className={`${inputCls} flex-1 min-w-[12rem]`} />
-      <input value={week} onChange={(e) => setWeek(e.target.value)} placeholder="Week" className={`${inputCls} w-20`} />
+      <input value={week} onChange={(e) => setWeek(e.target.value)} placeholder="Week" className={`${inputCls} w-24`} />
       <button className={btn.primary}>Add</button>
       <button type="button" onClick={() => setOpen(false)} className={btn.ghost}>
         Cancel

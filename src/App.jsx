@@ -2,10 +2,13 @@ import { useState, useEffect, useMemo } from 'react'
 import { supabaseConfigured } from './supabaseClient'
 import { LOCAL_MODE } from './lib/db'
 import { StoreProvider, useStore } from './data/store'
-import { ThemeCtx, ToastProvider, Loading, Card, btn } from './components/ui'
+import { ThemeCtx, ToastProvider, Loading, Card, Icon, Segmented, btn } from './components/ui'
 import { TimerProvider, TimerOverlay } from './components/Timer'
 import { SignIn, SetupScreen } from './components/Auth'
 import { useAuthUser } from './lib/auth'
+import { initSmooth, scrollToTop } from './lib/smooth'
+import { SEED_INFO } from './lib/seed'
+import { isoDate, daysBetween } from './lib/dates'
 import Today from './components/Today'
 import Plan from './components/Plan'
 import Topics from './components/Topics'
@@ -16,14 +19,14 @@ import Analytics from './components/Analytics'
 import Settings from './components/Settings'
 
 const TABS = [
-  { id: 'today', label: 'Today', icon: '☀️', mobile: true },
-  { id: 'plan', label: 'Plan', icon: '🗓️', mobile: true },
-  { id: 'topics', label: 'Topics', icon: '📚', mobile: true },
-  { id: 'papers', label: 'Past papers', short: 'Papers', icon: '📝', mobile: true },
-  { id: 'deadlines', label: 'Deadlines & exams', short: 'Deadlines', icon: '⏰' },
-  { id: 'sessions', label: 'Sessions', icon: '⏱️' },
-  { id: 'analytics', label: 'Analytics', icon: '📊' },
-  { id: 'settings', label: 'Settings', icon: '⚙️' },
+  { id: 'today', label: 'Today', icon: 'today', mobile: true },
+  { id: 'plan', label: 'Plan', icon: 'plan', mobile: true },
+  { id: 'topics', label: 'Topics', icon: 'topics', mobile: true },
+  { id: 'papers', label: 'Past papers', short: 'Papers', icon: 'papers', mobile: true },
+  { id: 'deadlines', label: 'Deadlines & exams', short: 'Deadlines', icon: 'deadlines' },
+  { id: 'sessions', label: 'Sessions', icon: 'sessions' },
+  { id: 'analytics', label: 'Analytics', icon: 'analytics' },
+  { id: 'settings', label: 'Settings', icon: 'settings' },
 ]
 
 const DEFAULT_SETTINGS = {
@@ -75,19 +78,23 @@ export default function App() {
   }, [settings.themeMode])
 
   useEffect(() => {
-    const root = document.documentElement
-    const meta = document.querySelector('meta[name="theme-color"]')
-    const bg = theme === 'light' ? '#f8fafc' : '#030712'
-    root.classList.toggle('light-theme', theme === 'light')
-    document.body.style.backgroundColor = bg
-    if (meta) meta.setAttribute('content', bg)
+    document.documentElement.classList.toggle('dark', theme === 'dark')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#060b15' : '#f4f7fb')
   }, [theme])
+
+  useEffect(() => {
+    initSmooth()
+  }, [])
 
   if (!supabaseConfigured && !LOCAL_MODE) return <SetupScreen />
 
   return (
     <ThemeCtx.Provider value={theme}>
       <ToastProvider>
+        <div className="bg-glow" aria-hidden="true">
+          <span className="g1" />
+          <span className="g2" />
+        </div>
         <AuthGate settings={settings} onUpdateSettings={updateSettings} />
       </ToastProvider>
     </ThemeCtx.Provider>
@@ -96,7 +103,7 @@ export default function App() {
 
 function AuthGate(props) {
   const user = useAuthUser()
-  if (user === undefined) return <div className="min-h-screen bg-gray-950" />
+  if (user === undefined) return <div className="min-h-screen" />
   if (!user) return <SignIn />
   return (
     <StoreProvider user={user}>
@@ -107,100 +114,214 @@ function AuthGate(props) {
   )
 }
 
+function BrandMark({ size = 36 }) {
+  return (
+    <span
+      className="inline-flex items-center justify-center rounded-[11px] text-white shrink-0"
+      style={{
+        width: size,
+        height: size,
+        background: 'linear-gradient(135deg, #4d9bff, #1b5fc4)',
+        boxShadow: '0 8px 20px -8px rgba(43,120,228,.6), inset 0 1px 0 rgba(255,255,255,.3)',
+      }}
+    >
+      <Icon name="book" size={size * 0.56} strokeWidth={2.2} />
+    </span>
+  )
+}
+
+function ExamCountdownMini() {
+  const { index } = useStore()
+  if (!index) return null
+  const today = isoDate()
+  const dated = index.exams.filter((e) => e.exam_date && e.exam_date >= today).sort((a, b) => a.exam_date.localeCompare(b.exam_date))
+  const next = dated[0]
+  const target = next ? next.exam_date : SEED_INFO.examPeriod?.start
+  if (!target) return null
+  const days = daysBetween(today, target)
+  if (days < 0) return null
+  return (
+    <div className="rounded-2xl p-4 bg-accent-soft border border-line">
+      <p className="text-[11px] uppercase tracking-[0.09em] font-semibold text-accent">{next ? `Next exam · ${next.module.key === 'ST' ? 'Stats' : next.module.key}` : 'Exam week'}</p>
+      <p className="font-display text-3xl font-bold text-ink mt-1 tabular-nums">
+        {days}
+        <span className="text-base font-semibold text-muted ml-1.5">day{days === 1 ? '' : 's'}</span>
+      </p>
+    </div>
+  )
+}
+
 function Shell({ settings, onUpdateSettings }) {
   const [activeTab, setActiveTab] = useState(tabFromHash)
   const [moreOpen, setMoreOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const store = useStore()
 
   useEffect(() => {
-    const onHash = () => setActiveTab(tabFromHash())
+    const onHash = () => {
+      setActiveTab(tabFromHash())
+      scrollToTop()
+    }
+    const onScroll = () => setScrolled(window.scrollY > 12)
     window.addEventListener('hashchange', onHash)
-    return () => window.removeEventListener('hashchange', onHash)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('hashchange', onHash)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
   function go(id) {
     setMoreOpen(false)
     if (window.location.hash !== `#${id}`) window.history.pushState(null, '', `#${id}`)
     setActiveTab(id)
-    window.scrollTo(0, 0)
+    scrollToTop()
   }
 
-  const moreActive = !TABS.find((t) => t.id === activeTab)?.mobile
+  const current = TABS.find((t) => t.id === activeTab)
+  const moreActive = !current?.mobile
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 flex">
+    <div className="relative z-[1] min-h-screen text-ink flex">
       {/* Sidebar */}
-      <aside className="hidden md:flex w-60 flex-col bg-gray-900 border-r border-gray-800 p-5 gap-2 shrink-0 sticky top-0 h-screen">
-        <h1 className="text-xl font-bold text-white mb-6 tracking-tight px-2">Revision Tracker</h1>
+      <aside className="hidden md:flex w-[264px] shrink-0 flex-col sticky top-0 h-screen px-5 py-6 border-r border-line glass">
+        <button onClick={() => go('today')} className="flex items-center gap-3 px-2 mb-9 cursor-pointer text-left">
+          <BrandMark />
+          <span className="leading-tight">
+            <span className="block font-display font-bold text-[17px] tracking-tight text-ink">
+              Revision <span className="text-accent">Tracker</span>
+            </span>
+            <span className="block text-[12px] text-muted">January 2027 exams</span>
+          </span>
+        </button>
         <nav className="flex flex-col gap-1">
-          {TABS.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => go(tab.id)}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-sm font-medium transition-colors cursor-pointer ${
-                activeTab === tab.id ? 'bg-indigo-600 text-white' : 'text-gray-400 hover:bg-gray-800 hover:text-gray-200'
-              }`}
-            >
-              <span className="text-lg">{tab.icon}</span>
-              {tab.label}
-            </button>
-          ))}
+          {TABS.map((tab) => {
+            const on = activeTab === tab.id
+            return (
+              <button
+                key={tab.id}
+                onClick={() => go(tab.id)}
+                className={`group relative flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-[14px] font-medium transition-all duration-300 cursor-pointer ${
+                  on ? 'bg-surface text-ink shadow-card border border-line' : 'text-muted hover:text-ink hover:bg-surface-3 border border-transparent'
+                }`}
+              >
+                <span className={`transition-colors ${on ? 'text-accent' : 'text-subtle group-hover:text-ink'}`}>
+                  <Icon name={tab.icon} size={19} />
+                </span>
+                {tab.label}
+                {on && <span className="absolute right-3 w-1.5 h-1.5 rounded-full bg-accent" />}
+              </button>
+            )
+          })}
         </nav>
-        {LOCAL_MODE && <p className="mt-auto text-[11px] text-amber-400 px-2">Local test data (not Supabase)</p>}
+        <div className="mt-auto space-y-4">
+          <ExamCountdownMini />
+          <Segmented
+            value={settings.themeMode}
+            onChange={(m) => onUpdateSettings({ themeMode: m })}
+            options={[
+              { value: 'auto', icon: 'auto', label: '' },
+              { value: 'light', icon: 'sun', label: '' },
+              { value: 'dark', icon: 'moon', label: '' },
+            ]}
+            className="w-full justify-between [&>button]:flex-1 [&>button]:justify-center"
+          />
+          {LOCAL_MODE && <p className="text-[11px] text-amber-500 px-1">Local test data (not Supabase)</p>}
+        </div>
       </aside>
 
-      {/* Mobile tabs */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-gray-900 border-t border-gray-800 flex z-50 pb-[env(safe-area-inset-bottom)]">
-        {TABS.filter((t) => t.mobile).map((tab) => (
+      {/* Mobile top bar */}
+      <div
+        className={`md:hidden fixed top-0 inset-x-0 z-40 pt-[env(safe-area-inset-top)] transition-all duration-300 ${
+          scrolled ? 'glass border-b border-line' : 'border-b border-transparent'
+        }`}
+      >
+        <div className="h-14 px-4 flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <BrandMark size={30} />
+            <span
+              className={`font-display font-bold text-[15px] tracking-tight transition-opacity duration-300 ${scrolled ? 'opacity-100' : 'opacity-0'}`}
+            >
+              {current?.label}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile bottom tabs */}
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-50 glass border-t border-line pb-[env(safe-area-inset-bottom)]">
+        <div className="flex px-2 pt-1.5 pb-1">
+          {TABS.filter((t) => t.mobile).map((tab) => {
+            const on = activeTab === tab.id && !moreOpen
+            return (
+              <button
+                key={tab.id}
+                onClick={() => go(tab.id)}
+                className={`flex-1 flex flex-col items-center gap-1 py-1.5 text-[10.5px] font-semibold cursor-pointer transition-colors ${
+                  on ? 'text-accent' : 'text-subtle'
+                }`}
+              >
+                <span className={`px-4 py-1 rounded-full transition-all duration-300 ${on ? 'bg-accent-soft' : ''}`}>
+                  <Icon name={tab.icon} size={21} />
+                </span>
+                {tab.short || tab.label}
+              </button>
+            )
+          })}
           <button
-            key={tab.id}
-            onClick={() => go(tab.id)}
-            className={`flex-1 flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-medium transition-colors cursor-pointer ${
-              activeTab === tab.id && !moreOpen ? 'text-indigo-400' : 'text-gray-500'
+            onClick={() => setMoreOpen((o) => !o)}
+            className={`flex-1 flex flex-col items-center gap-1 py-1.5 text-[10.5px] font-semibold cursor-pointer ${
+              moreOpen || moreActive ? 'text-accent' : 'text-subtle'
             }`}
           >
-            <span className="text-xl">{tab.icon}</span>
-            {tab.short || tab.label}
+            <span className={`px-4 py-1 rounded-full transition-all duration-300 ${moreOpen || moreActive ? 'bg-accent-soft' : ''}`}>
+              <Icon name="more" size={21} />
+            </span>
+            More
           </button>
-        ))}
-        <button
-          onClick={() => setMoreOpen((o) => !o)}
-          className={`flex-1 flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-medium cursor-pointer ${
-            moreOpen || moreActive ? 'text-indigo-400' : 'text-gray-500'
-          }`}
-        >
-          <span className="text-xl">☰</span>
-          More
-        </button>
-      </div>
+        </div>
+      </nav>
       {moreOpen && (
-        <div className="md:hidden fixed inset-0 z-40 bg-black/40" onClick={() => setMoreOpen(false)}>
+        <div className="md:hidden fixed inset-0 z-40 bg-black/30 fade-in" onClick={() => setMoreOpen(false)}>
           <div
-            className="absolute bottom-[4.25rem] left-3 right-3 bg-gray-900 border border-gray-800 rounded-2xl p-2 shadow-2xl"
+            className="pop-in absolute bottom-[calc(5rem+env(safe-area-inset-bottom))] left-3 right-3 card p-2 shadow-float"
             onClick={(e) => e.stopPropagation()}
           >
             {TABS.filter((t) => !t.mobile).map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => go(tab.id)}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium cursor-pointer ${
-                  activeTab === tab.id ? 'bg-indigo-600 text-white' : 'text-gray-300 hover:bg-gray-800'
+                className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left text-[15px] font-medium cursor-pointer transition-colors ${
+                  activeTab === tab.id ? 'bg-accent-soft text-accent' : 'text-ink hover:bg-surface-3'
                 }`}
               >
-                <span className="text-lg">{tab.icon}</span>
+                <Icon name={tab.icon} size={20} />
                 {tab.label}
+                <Icon name="right" size={16} className="ml-auto text-subtle" />
               </button>
             ))}
+            <div className="px-3 pt-2 pb-1">
+              <Segmented
+                value={settings.themeMode}
+                onChange={(m) => onUpdateSettings({ themeMode: m })}
+                options={[
+                  { value: 'auto', icon: 'auto', label: 'Auto' },
+                  { value: 'light', icon: 'sun', label: 'Light' },
+                  { value: 'dark', icon: 'moon', label: 'Dark' },
+                ]}
+                className="w-full [&>button]:flex-1 [&>button]:justify-center"
+              />
+            </div>
           </div>
         </div>
       )}
 
       {/* Main content */}
-      <main className="flex-1 min-w-0 px-4 py-5 md:px-8 md:py-8 pb-28 md:pb-10">
-        <div className="w-full max-w-5xl">
+      <main className="flex-1 min-w-0 px-4 pt-[calc(4.5rem+env(safe-area-inset-top))] md:pt-12 pb-[calc(7rem+env(safe-area-inset-bottom))] md:pb-16 md:px-10 lg:px-14">
+        <div key={activeTab} className="w-full max-w-[1120px] mx-auto">
           {store.error ? (
             <Card className="p-6">
-              <p className="text-red-400 text-sm mb-3">Couldn't load your data: {store.error}</p>
+              <p className="text-red-500 text-sm mb-4">Couldn't load your data: {store.error}</p>
               <button onClick={store.reload} className={btn.primary}>
                 Try again
               </button>
@@ -230,15 +351,16 @@ function Shell({ settings, onUpdateSettings }) {
 
 function EmptyState({ onGo }) {
   return (
-    <Card className="p-6 max-w-lg">
-      <h2 className="text-lg font-bold text-white mb-2">Nothing here yet</h2>
-      <p className="text-sm text-gray-400 mb-4">
-        Your account is empty. Load the starting data (modules, 49 topics, the day-by-day plan and 11 past papers) from
-        Settings.
+    <div className="max-w-xl" data-reveal="">
+      <p className="eyebrow mb-3">Getting started</p>
+      <h1 className="font-display text-4xl font-bold mb-3">Let's load your revision plan.</h1>
+      <p className="text-muted mb-6">
+        Your account is empty. Load the starting data – your modules and deadlines, 49 topics, the day-by-day plan and 11 past
+        papers – from Settings.
       </p>
       <button onClick={onGo} className={btn.primary}>
-        Go to Settings
+        Go to Settings <Icon name="arrow" size={16} />
       </button>
-    </Card>
+    </div>
   )
 }

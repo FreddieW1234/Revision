@@ -151,6 +151,12 @@ create index on paper_question_topics (topic_id);
 revoke all on all tables in schema public from anon;
 alter default privileges in schema public revoke all on tables from anon;
 
+-- Signed-in users may use the tables (RLS below still limits them to their own rows).
+-- Stated explicitly so this works even when "Grant API access to new tables
+-- automatically" is turned off in the Supabase project settings.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+
 -- Row Level Security: each signed-in user only sees and changes their own rows.
 do $$
 declare t text;

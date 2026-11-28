@@ -1,7 +1,8 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { useStore } from '../data/store'
-import { useTheme, useToast } from './ui'
+import { useTheme, useToast, Icon } from './ui'
+import { lockScroll } from '../lib/smooth'
 import { hex } from '../lib/colors'
 import { isoDate, fmtMinutes, pad } from '../lib/dates'
 
@@ -122,32 +123,54 @@ function clock(ms) {
   return `${pad(Math.floor(s / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`
 }
 
-const timerFont = { fontFamily: '"Outfit", sans-serif', fontWeight: 300, letterSpacing: '0.05em' }
-
 function TimerRing({ elapsed, colour, track }) {
   const radius = 182
   const cx = 208
   const circumference = 2 * Math.PI * radius
   const progress = (elapsed / 60000 / 60) % 1
   const rad = ((progress * 360 - 90) * Math.PI) / 180
+  const offset = circumference - progress * circumference
   return (
-    <svg width="416" height="416" viewBox="0 0 416 416" className="max-w-[70vmin] max-h-[70vmin]">
-      <circle cx={cx} cy={cx} r={radius} fill="none" stroke={track} strokeWidth="15" />
+    <svg width="416" height="416" viewBox="0 0 416 416" className="w-[78vw] h-[78vw] max-w-[400px] max-h-[400px]">
+      <defs>
+        <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor={colour} stopOpacity="0.55" />
+          <stop offset="1" stopColor={colour} />
+        </linearGradient>
+        <filter id="ringGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="6" />
+        </filter>
+      </defs>
+      <circle cx={cx} cy={cx} r={radius} fill="none" stroke={track} strokeWidth="10" />
       <circle
         cx={cx}
         cy={cx}
         r={radius}
         fill="none"
         stroke={colour}
-        strokeWidth="15"
+        strokeOpacity="0.35"
+        strokeWidth="10"
         strokeDasharray={circumference}
-        strokeDashoffset={circumference - progress * circumference}
+        strokeDashoffset={offset}
         strokeLinecap="round"
         transform={`rotate(-90 ${cx} ${cx})`}
-        className="transition-[stroke-dashoffset] duration-200"
+        filter="url(#ringGlow)"
+      />
+      <circle
+        cx={cx}
+        cy={cx}
+        r={radius}
+        fill="none"
+        stroke="url(#ringGrad)"
+        strokeWidth="10"
+        strokeDasharray={circumference}
+        strokeDashoffset={offset}
+        strokeLinecap="round"
+        transform={`rotate(-90 ${cx} ${cx})`}
+        style={{ transition: 'stroke-dashoffset 0.25s linear' }}
       />
       {elapsed > 0 && (
-        <circle cx={cx + radius * Math.cos(rad)} cy={cx + radius * Math.sin(rad)} r="7.5" fill={colour} />
+        <circle cx={cx + radius * Math.cos(rad)} cy={cx + radius * Math.sin(rad)} r="9" fill={colour} stroke="var(--bg)" strokeWidth="4" />
       )}
     </svg>
   )
@@ -160,17 +183,23 @@ export function tagLabel(tag, index) {
   return tag.label || [mod?.key, topic?.name].filter(Boolean).join(' · ') || 'Untagged session'
 }
 
-/** Fullscreen timer + the small "timer running" bar shown on every tab. */
+/** Fullscreen focus timer + the floating "timer running" pill shown on every tab. */
 export function TimerOverlay() {
   const timer = useTimer()
   const { index } = useStore()
   const theme = useTheme()
   const mod = timer.tag?.module_id ? index?.moduleById.get(timer.tag.module_id) : null
-  const colour = hex(mod?.colour || 'indigo', theme)
+  const colour = hex(mod?.colour || 'sky', theme)
   const { status, open, elapsed, pause, resume, stopAndLog, discard, setOpen } = timer
+  const fullscreen = status !== 'idle' && open
 
   useEffect(() => {
-    if (!open) return
+    lockScroll(fullscreen)
+    return () => lockScroll(false)
+  }, [fullscreen])
+
+  useEffect(() => {
+    if (!fullscreen) return
     function onKey(e) {
       if (e.key === 'Escape') setOpen(false)
       if (e.key === ' ' && !['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(e.target.tagName)) {
@@ -181,68 +210,88 @@ export function TimerOverlay() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [open, status, pause, resume, setOpen])
+  }, [fullscreen, status, pause, resume, setOpen])
 
   if (status === 'idle') return null
   const minutes = roundTo15(Math.floor(elapsed / 60000))
+  const modLabel = mod ? (mod.key === 'ST' ? 'Stats' : mod.key) : null
 
   if (!open) {
     return (
       <button
         onClick={() => setOpen(true)}
-        className="fixed z-[60] right-3 bottom-[4.75rem] md:bottom-6 md:right-6 bg-gray-900 border border-gray-700 rounded-full pl-3 pr-4 py-2 shadow-xl flex items-center gap-2 cursor-pointer"
+        className="pop-in fixed z-[60] right-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] md:bottom-8 md:right-8 glass border border-line-strong rounded-full pl-3.5 pr-4 py-2.5 shadow-float flex items-center gap-2.5 cursor-pointer"
       >
-        <span className="w-2.5 h-2.5 rounded-full" style={{ background: status === 'running' ? colour : '#9ca3af' }} />
-        <span className="text-sm tabular-nums text-white" style={timerFont}>
-          {clock(elapsed)}
-        </span>
-        <span className="text-xs text-gray-400 max-w-[9rem] truncate">{tagLabel(timer.tag, index)}</span>
+        <span
+          className={`w-2.5 h-2.5 rounded-full ${status === 'running' ? 'pulse-dot' : ''}`}
+          style={{ background: status === 'running' ? colour : 'var(--subtle)' }}
+        />
+        <span className="font-display text-[15px] font-semibold tabular-nums text-ink">{clock(elapsed)}</span>
+        <span className="text-xs text-muted max-w-[9rem] truncate">{tagLabel(timer.tag, index)}</span>
       </button>
     )
   }
 
   return (
-    <div className="fixed inset-0 z-[100] bg-gray-950 flex flex-col items-center justify-center px-6">
+    <div className="fade-in fixed inset-0 z-[100] bg-bg flex flex-col items-center justify-center px-6 overflow-hidden">
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: `radial-gradient(60vmax circle at 50% 42%, ${colour}24, transparent 60%)` }}
+      />
       <button
         onClick={() => setOpen(false)}
-        className="absolute top-5 right-5 text-gray-500 hover:text-gray-300 transition-colors cursor-pointer text-sm"
+        className="btn btn-ghost btn-sm absolute top-[calc(1rem+env(safe-area-inset-top))] right-4"
         title="Minimise (the timer keeps going)"
       >
-        Minimise ▾
+        Minimise <Icon name="minimise" size={15} />
       </button>
-      <p className="text-sm text-gray-400 mb-4 text-center max-w-md">{tagLabel(timer.tag, index)}</p>
-      <div className="relative flex items-center justify-center">
-        <TimerRing elapsed={elapsed} colour={colour} track={theme === 'light' ? '#e2e8f0' : '#1f2937'} />
-        <span
-          className={`absolute text-5xl sm:text-7xl tabular-nums ${status === 'running' ? 'text-white' : 'text-amber-400'}`}
-          style={timerFont}
-        >
-          {clock(elapsed)}
-        </span>
+      <div className="relative text-center mb-6 max-w-md pop-in">
+        <p className="eyebrow plain justify-center mb-2" style={{ color: colour }}>
+          {status === 'running' ? 'Focus session' : 'Paused'}
+          {modLabel ? ` · ${modLabel}` : ''}
+        </p>
+        <p className="text-[15px] text-muted leading-snug">{tagLabel(timer.tag, index)}</p>
       </div>
-      <div className="flex flex-wrap justify-center gap-3 mt-10">
+      <div className="relative flex items-center justify-center pop-in">
+        <TimerRing elapsed={elapsed} colour={colour} track={theme === 'light' ? 'rgba(15,27,46,.06)' : 'rgba(148,170,210,.1)'} />
+        <div className="absolute text-center">
+          <span
+            className={`block font-display font-light tabular-nums text-[3.3rem] sm:text-[4.6rem] leading-none tracking-tight ${
+              status === 'running' ? 'text-ink' : 'text-muted'
+            }`}
+          >
+            {clock(elapsed)}
+          </span>
+          <span className="block text-xs text-subtle mt-3">{minutes > 0 ? `Logs as ${fmtMinutes(minutes)}` : 'Under a minute so far'}</span>
+        </div>
+      </div>
+      <div className="relative flex flex-wrap justify-center gap-3 mt-10 pop-in">
         {status === 'running' ? (
-          <button onClick={pause} className="bg-gray-700 hover:bg-gray-600 text-gray-100 px-6 py-3 rounded-full text-sm font-semibold cursor-pointer">
-            Pause
+          <button onClick={pause} className="btn btn-secondary px-6 py-3.5 text-[15px]">
+            <Icon name="pause" size={16} /> Pause
           </button>
         ) : (
-          <button onClick={resume} className="bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-3 rounded-full text-sm font-semibold cursor-pointer">
-            Resume
+          <button onClick={resume} className="btn btn-primary px-6 py-3.5 text-[15px]">
+            <Icon name="play" size={16} /> Resume
           </button>
         )}
-        <button onClick={stopAndLog} className="bg-red-600 hover:bg-red-500 text-white px-6 py-3 rounded-full text-sm font-semibold cursor-pointer">
-          Stop &amp; log {minutes > 0 ? fmtMinutes(minutes) : ''}
+        <button
+          onClick={stopAndLog}
+          className="btn btn-primary px-6 py-3.5 text-[15px]"
+          style={{ background: `linear-gradient(135deg, ${colour}, ${colour}cc)` }}
+        >
+          <Icon name="stop" size={15} /> Stop &amp; log
         </button>
         {status === 'paused' && (
           <button
             onClick={() => window.confirm('Throw this session away without logging it?') && discard()}
-            className="bg-gray-800 hover:bg-gray-700 text-gray-300 px-6 py-3 rounded-full text-sm font-medium cursor-pointer"
+            className="btn btn-ghost px-5 py-3.5 text-[15px]"
           >
             Discard
           </button>
         )}
       </div>
-      <p className="text-xs text-gray-500 mt-6">Logged time is rounded to the nearest 15 minutes.</p>
+      <p className="relative hidden sm:block text-xs text-subtle mt-8 text-center">Space to pause · Esc to minimise · rounded to the nearest 15 minutes</p>
     </div>
   )
 }
