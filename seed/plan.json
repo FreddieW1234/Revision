@@ -1,0 +1,1032 @@
+{
+  "exported": "2026-11-28",
+  "note": "Exam week (11–15 Jan) and the 4–10 Jan 'Nth exam' rows must be reordered once the personalised exam timetable is out.",
+  "days": [
+    {
+      "date": "2026-11-28",
+      "phase": "Term: wk 9–10",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Sign in to the past papers portal; download IB114, IB124, IB149 papers",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "FA",
+          "text": "FA: write up Wk 8 lecture (horizontal/vertical analysis, performance & liquidity ratios)",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "phase": "Term: wk 9–10",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "CORE",
+          "text": "CORE: finish your part of the group report",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "FA",
+          "text": "FA: catch up any outstanding SmartBook reading/quizzes (30%)",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "phase": "Term: wk 9–10",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Check if the Jan exam timetable is out (due this week)",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "FA",
+          "text": "FA Wk 1 notes: users, regulation, Conceptual Framework, agency",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "phase": "Term: wk 9–10",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "CORE",
+          "text": "CORE: group report final edit with group",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "ST",
+          "text": "Stats: watch lecture 13 pt 2 (correlation, Spearman's rho) and finish those notes",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "phase": "Term: wk 9–10",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "FA",
+          "text": "FA Wk 3 notes: balancing off, trial balance, TB → statements",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "FM",
+          "text": "FM: write up the Wk 9 lecture",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "phase": "Term: wk 9–10",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "CORE",
+          "text": "CORE group report due 12:00",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "FA",
+          "text": "FA Wk 4 notes: accruals & prepayments (matching)",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "phase": "Term: wk 9–10",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "FA",
+          "text": "FA Wk 4 notes: inventory – FIFO / LIFO / AVCO, lower of cost & NRV (IAS 2)",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "ST",
+          "text": "Stats/FA: write up Wk 9 lectures",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "Term: wk 9–10",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "FA",
+          "text": "FA Wk 5: irrecoverable debts & allowance for receivables – redo the blank seminar Q",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "FM",
+          "text": "FM: redo the Wk 4 capital allowances project question (you flagged it)",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "phase": "Term: wk 9–10",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "FA",
+          "text": "FA Wk 6 notes: company accounts, IAS 1 formats, SOCE, tax & dividends",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "ST",
+          "text": "Stats Wk 2 gap: charts (bar, pie, Pareto, histogram, scatter, time series)",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "phase": "Term: wk 9–10",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Personalised exam timetable due this week – put dates in Deadlines",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "ST",
+          "text": "Stats: normal approximations + continuity correction",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "phase": "Term: wk 9–10",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "ST",
+          "text": "Stats: CI sample-size calculation; one- vs two-sided tests",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "FM",
+          "text": "FM: market efficiency – tests, calendar anomalies, bubbles",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "phase": "Term: wk 9–10",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "FM",
+          "text": "FM: rights issues, TERP, underwriting; international Fisher",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": null,
+          "text": "Write up Wk 10 lectures as they happen",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "phase": "Term: wk 9–10",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "CORE",
+          "text": "CORE peer assessment due 12:00",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "FM",
+          "text": "FM: real options – work one numerical example",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "phase": "Term: wk 9–10",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Write up all Wk 10 lectures",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": null,
+          "text": "Plan: move the exam-week rows to match your timetable",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "phase": "Term: wk 9–10",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "FA",
+          "text": "FA: finish every remaining SmartBook quiz (due Mon 12:00)",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "ST",
+          "text": "Stats: check all directed-learning quizzes are done (participation)",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "phase": "Term: wk 9–10",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Light: rate your confidence on every row of Topics",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": null,
+          "text": "Rest",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "phase": "First pass",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Participation + SmartBook deadline 12:00 – check all submitted",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "FM",
+          "text": "FM: TVM, EAR, annuities, perpetuities – 10 Qs",
+          "done": false
+        },
+        {
+          "slot": 3,
+          "module": "ST",
+          "text": "Stats: descriptive stats + charts – seminar Qs",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "phase": "First pass",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "FM",
+          "text": "FM: Gordon growth, cost of equity, P/E; NPV vs IRR vs payback vs PI",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "ST",
+          "text": "Stats: probability – conditional, Bayes, trees, contingency tables",
+          "done": false
+        },
+        {
+          "slot": 3,
+          "module": "FA",
+          "text": "FA: double entry → TB → statements, one full Q timed",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "phase": "First pass",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "FM",
+          "text": "FM: bonds – pricing, YTM, rates & prices",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "ST",
+          "text": "Stats: normal, binomial, Poisson + approximations",
+          "done": false
+        },
+        {
+          "slot": 3,
+          "module": "FA",
+          "text": "FA: accruals, prepayments, inventory Qs",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "phase": "First pass",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "FM",
+          "text": "FM: inflation/Fisher + capital allowances project appraisal",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "ST",
+          "text": "Stats: sampling distributions, SE, CLT, confidence intervals",
+          "done": false
+        },
+        {
+          "slot": 3,
+          "module": "FA",
+          "text": "FA: depreciation, disposals, irrecoverable debts Qs",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "phase": "First pass",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "FM",
+          "text": "FM: working capital, EOQ, real options",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "ST",
+          "text": "Stats: hypothesis tests – z, one-sample t, two-sample t, paired",
+          "done": false
+        },
+        {
+          "slot": 3,
+          "module": "CORE",
+          "text": "CORE: read essay brief, pick question, start inquiry log",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "phase": "First pass",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "FA",
+          "text": "FA: company accounts in IAS 1 format + SOCE – one full Q",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "FA",
+          "text": "FA: statement of cash flows (IAS 7) – one full Q",
+          "done": false
+        },
+        {
+          "slot": 3,
+          "module": "FM",
+          "text": "FM: risk & return, portfolios, diversification",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "phase": "First pass",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Light: redo the 3 Qs you found hardest this week",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": null,
+          "text": "Update Topics confidence",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "phase": "First pass",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "FM",
+          "text": "FM: CAPM, beta, SML, alpha",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "ST",
+          "text": "Stats: two-proportion z test, chi-squared",
+          "done": false
+        },
+        {
+          "slot": 3,
+          "module": "FA",
+          "text": "FA: performance, liquidity & efficiency ratios",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "phase": "First pass",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "FM",
+          "text": "FM: market efficiency; MM I & II, WACC",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "ST",
+          "text": "Stats: regression – do Q3 of the Jan 2024 paper (Excel output, interpretation, adequacy)",
+          "done": false
+        },
+        {
+          "slot": 3,
+          "module": "FA",
+          "text": "FA: gearing & investor ratios + written interpretation",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "phase": "First pass",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "FM",
+          "text": "FM: tax shield, trade-off, pecking order, dividend policy, shareholder ratios",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "FA",
+          "text": "FA: theory – Conceptual Framework, IAS 1/2/7/16 key rules (short answers)",
+          "done": false
+        },
+        {
+          "slot": 3,
+          "module": "ST",
+          "text": "Stats: build the open-book booklet (decision tree, formulas, worked examples)",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "phase": "Christmas",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Off",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "phase": "Christmas",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Off",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "phase": "Christmas",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Off",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "phase": "Christmas",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Off",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "phase": "Second pass + papers",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "FM",
+          "text": "FM Jan 2024 paper – untimed, notes open; mark it with me",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "ST",
+          "text": "Stats: lowest-confidence topic",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "phase": "Second pass + papers",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "FA",
+          "text": "FA: IB1460 Jan 2024 Q1–3A (closest available – there are no IB124 papers)",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "FM",
+          "text": "FM: gaps from paper 1",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "phase": "Second pass + papers",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "ST",
+          "text": "Stats Jan 2023 paper – 2 hrs, open book, timed",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "CORE",
+          "text": "CORE: 1 hr reading for the essay",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "phase": "Second pass + papers",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "FA",
+          "text": "FA: gaps from paper 1",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "FM",
+          "text": "FM: lowest-confidence topic (half day)",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "phase": "Second pass + papers",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Off",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "phase": "Second pass + papers",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "FM",
+          "text": "FM Jan 2025 paper – timed, 2 hrs",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "FA",
+          "text": "FA: IAS + Conceptual Framework flashcards",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "phase": "Second pass + papers",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "FA",
+          "text": "FA: IB1460 Jan 2025 Q1–3A – timed",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "ST",
+          "text": "Stats: gaps from paper 1",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-04",
+      "phase": "Exam prep",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Timed paper for your 1st exam; mark & fix gaps (FM: Jan 2026 · Stats: Jan 2025 · FA: IB1460 Jan 2026 Q1–3A)",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": null,
+          "text": "Formula drill (FM formula sheet: what's given vs what to memorise)",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-05",
+      "phase": "Exam prep",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Timed paper for your 2nd exam; mark & fix gaps (same papers as above)",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": null,
+          "text": "Weak spots from yesterday",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-06",
+      "phase": "Exam prep",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Timed paper for your 3rd exam; mark & fix gaps (same papers as above)",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": null,
+          "text": "Weak spots from yesterday",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-07",
+      "phase": "Exam prep",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Weak spots across all three",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "ST",
+          "text": "Stats: final open-book booklet – tabbed and indexed",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-08",
+      "phase": "Exam prep",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Second timed paper for your 1st exam (Stats: Jan 2026 · FM: the Section C Qs you skipped · FA: IB1460 2024 Q1–2 again)",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": "FA",
+          "text": "FA: one full IAS 1 statement set + one cash flow from scratch",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "phase": "Exam prep",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Mixed short Qs across all three",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": null,
+          "text": "Pack: non-programmable calculator (e.g. Casio FX-83/85), Stats booklet",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "phase": "Exam prep",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Light review for your 1st exam only",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": null,
+          "text": "Early night",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "phase": "Exam week",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Exam week (11–15 Jan) – fill in from your personalised timetable",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": null,
+          "text": "Day before each exam: redo a few past-paper Qs + formula review only",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-12",
+      "phase": "Exam week",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Exam week (11–15 Jan) – fill in from your personalised timetable",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": null,
+          "text": "Day before each exam: redo a few past-paper Qs + formula review only",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-13",
+      "phase": "Exam week",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Exam week (11–15 Jan) – fill in from your personalised timetable",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": null,
+          "text": "Day before each exam: redo a few past-paper Qs + formula review only",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "phase": "Exam week",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Exam week (11–15 Jan) – fill in from your personalised timetable",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": null,
+          "text": "Day before each exam: redo a few past-paper Qs + formula review only",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "phase": "Exam week",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": null,
+          "text": "Exam week (11–15 Jan) – fill in from your personalised timetable",
+          "done": false
+        },
+        {
+          "slot": 2,
+          "module": null,
+          "text": "Day before each exam: redo a few past-paper Qs + formula review only",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "phase": "CORE essay",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "CORE",
+          "text": "CORE essay + inquiry log: research and drafting",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-17",
+      "phase": "CORE essay",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "CORE",
+          "text": "CORE essay + inquiry log: research and drafting",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-18",
+      "phase": "CORE essay",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "CORE",
+          "text": "CORE essay + inquiry log: research and drafting",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-19",
+      "phase": "CORE essay",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "CORE",
+          "text": "CORE essay + inquiry log: research and drafting",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-20",
+      "phase": "CORE essay",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "CORE",
+          "text": "CORE essay + inquiry log: research and drafting",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "phase": "CORE essay",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "CORE",
+          "text": "CORE essay + inquiry log: research and drafting",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "phase": "CORE essay",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "CORE",
+          "text": "CORE essay: edit, references, inquiry log",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-23",
+      "phase": "CORE essay",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "CORE",
+          "text": "CORE essay: edit, references, inquiry log",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-24",
+      "phase": "CORE essay",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "CORE",
+          "text": "CORE essay: edit, references, inquiry log",
+          "done": false
+        }
+      ]
+    },
+    {
+      "date": "2027-01-25",
+      "phase": "CORE essay",
+      "sessions": [
+        {
+          "slot": 1,
+          "module": "CORE",
+          "text": "CORE essay + inquiry log due 12:00",
+          "done": false
+        }
+      ]
+    }
+  ]
+}

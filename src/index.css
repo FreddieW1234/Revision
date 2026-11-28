@@ -79,3 +79,25 @@ html.light-theme .recharts-default-tooltip {
   border: 1px solid #e2e8f0 !important;
   color: #334155 !important;
 }
+
+/* Extra light-theme overrides for the uni version */
+html.light-theme .hover\:bg-gray-700:hover { background-color: #e2e8f0 !important; }
+html.light-theme .hover\:bg-red-900\/50:hover { background-color: rgb(254 202 202 / 0.5) !important; }
+html.light-theme .hover\:border-gray-500:hover { border-color: #94a3b8 !important; }
+html.light-theme .hover\:text-gray-100:hover { color: #1e293b !important; }
+html.light-theme .bg-black\/40 { background-color: rgb(15 23 42 / 0.25) !important; }
+
+/* ===== Module / phase colours =====
+   Elements get style="--c-dark: …; --c-light: …" (see src/lib/colors.js tone()).
+   Children use these classes, which pick the right shade for the theme. */
+.tone-text { color: var(--c-dark); }
+.tone-dot, .tone-fill { background-color: var(--c-dark); }
+.tone-chip { color: var(--c-dark); background-color: color-mix(in srgb, var(--c-dark) 16%, transparent); }
+.tone-border { border-color: color-mix(in srgb, var(--c-dark) 50%, transparent) !important; }
+.tone-edge { border-left-color: var(--c-dark) !important; }
+
+html.light-theme .tone-text { color: var(--c-light); }
+html.light-theme .tone-dot, html.light-theme .tone-fill { background-color: var(--c-light); }
+html.light-theme .tone-chip { color: var(--c-light); background-color: color-mix(in srgb, var(--c-light) 12%, transparent); }
+html.light-theme .tone-border { border-color: color-mix(in srgb, var(--c-light) 45%, transparent) !important; }
+html.light-theme .tone-edge { border-left-color: var(--c-light) !important; }

@@ -1,0 +1,506 @@
+{
+  "exported": "2026-11-28",
+  "notes_coverage_values": [
+    "Full",
+    "Partial",
+    "Missing",
+    "Not taught yet"
+  ],
+  "confidence_values": [
+    "Low",
+    "OK",
+    "Strong"
+  ],
+  "topics": [
+    {
+      "key": "fm-goal",
+      "module": "FM",
+      "week": "1",
+      "name": "Goal of the firm, agency problem, equity vs debt",
+      "notes_coverage": "Full",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fm-markets",
+      "module": "FM",
+      "week": "1",
+      "name": "Financial markets: primary/secondary, money/capital, dealer/auction",
+      "notes_coverage": "Full",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fm-tvm",
+      "module": "FM",
+      "week": "1",
+      "name": "TVM: compounding (annual, m-times, continuous), PV, NPV",
+      "notes_coverage": "Full",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fm-annuities",
+      "module": "FM",
+      "week": "2",
+      "name": "EAR; annuities, perpetuities, growing perpetuity & growing annuity",
+      "notes_coverage": "Full",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fm-ggm",
+      "module": "FM",
+      "week": "2",
+      "name": "Gordon growth model, cost of equity (D1/P0 + g), P/E",
+      "notes_coverage": "Full",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fm-npv-irr",
+      "module": "FM",
+      "week": "2",
+      "name": "NPV vs IRR vs payback vs profitability index",
+      "notes_coverage": "Partial",
+      "gap_note": "Only in seminar answers. Asked in all 3 past papers (2024–26) – write one comparison page incl. when IRR fails",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fm-bonds",
+      "module": "FM",
+      "week": "3",
+      "name": "Bonds: pricing, YTM, zero-coupon, credit risk, yield–price link",
+      "notes_coverage": "Full",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fm-rights",
+      "module": "FM",
+      "week": "3",
+      "name": "Rights issues, TERP, value of a right, underwriting",
+      "notes_coverage": "Partial",
+      "gap_note": "Seminar only. A rights-issue calculation is in all 3 past papers – high priority",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fm-inflation",
+      "module": "FM",
+      "week": "4",
+      "name": "Inflation: Fisher, real vs nominal discounting",
+      "notes_coverage": "Full",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fm-capallow",
+      "module": "FM",
+      "week": "4",
+      "name": "Project appraisal with tax: capital allowances, balancing charge/allowance, working capital",
+      "notes_coverage": "Partial",
+      "gap_note": "You marked the seminar Q 'redo'. A capital-allowance project Q is in all 3 past papers",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fm-fx",
+      "module": "FM",
+      "week": "4",
+      "name": "Currencies: international Fisher / exchange rates",
+      "notes_coverage": "Partial",
+      "gap_note": "One line only",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fm-eoq",
+      "module": "FM",
+      "week": "5",
+      "name": "Working capital management; EOQ (derivation + use); JIT",
+      "notes_coverage": "Full",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fm-realopt",
+      "module": "FM",
+      "week": "5",
+      "name": "Real options: expand, postpone, abandon, switch",
+      "notes_coverage": "Partial",
+      "gap_note": "Concepts only – do a numerical example",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fm-riskreturn",
+      "module": "FM",
+      "week": "6",
+      "name": "Risk & return: expected return, variance/SD, risk premium",
+      "notes_coverage": "Full",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fm-portfolio",
+      "module": "FM",
+      "week": "6",
+      "name": "Portfolio return & variance, covariance, diversification",
+      "notes_coverage": "Full",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fm-capm",
+      "module": "FM",
+      "week": "6",
+      "name": "CAPM, beta, SML; CAPM rate as the discount rate",
+      "notes_coverage": "Full",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fm-emh",
+      "module": "FM",
+      "week": "7",
+      "name": "Alpha & market efficiency (weak / semi-strong / strong)",
+      "notes_coverage": "Partial",
+      "gap_note": "Definitions only; module guide also lists empirical tests, calendar anomalies, bubbles",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fm-mm",
+      "module": "FM",
+      "week": "7",
+      "name": "Modigliani–Miller I & II (no tax), WACC",
+      "notes_coverage": "Full",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fm-capstruct",
+      "module": "FM",
+      "week": "8",
+      "name": "Tax shield, MM with tax, trade-off theory, distress costs, pecking order",
+      "notes_coverage": "Full",
+      "gap_note": "Add agency & signalling. MM-with-tax values + levered vs unlevered EPS are in all 3 past papers",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fm-dividends",
+      "module": "FM",
+      "week": "9–10",
+      "name": "Dividend policy: irrelevance, taxes, signalling, agency, buybacks",
+      "notes_coverage": "Not taught yet",
+      "gap_note": "Still to come. 2025 & 2026 papers both had a target-payout (partial adjustment) dividend calculation",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fm-shratios",
+      "module": "FM",
+      "week": "9–10",
+      "name": "Shareholder ratios: EPS, dividend yield, P/E",
+      "notes_coverage": "Not taught yet",
+      "gap_note": "Listed in module guide; still to come",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "st-sampling",
+      "module": "ST",
+      "week": "1–2",
+      "name": "Sampling methods; data types",
+      "notes_coverage": "Full",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "st-charts",
+      "module": "ST",
+      "week": "2",
+      "name": "Charts: bar, pie, Pareto, histogram, scatter, time series; good vs bad charts",
+      "notes_coverage": "Missing",
+      "gap_note": "No notes on visualising data",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "st-descriptive",
+      "module": "ST",
+      "week": "3",
+      "name": "Descriptive stats: averages, spread, skew, box plots",
+      "notes_coverage": "Full",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "st-probability",
+      "module": "ST",
+      "week": "3",
+      "name": "Probability: union, intersection, independence, conditional, Bayes, trees, contingency tables",
+      "notes_coverage": "Full",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "st-normal",
+      "module": "ST",
+      "week": "4",
+      "name": "Normal distribution & z-scores",
+      "notes_coverage": "Full",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "st-binpois",
+      "module": "ST",
+      "week": "4",
+      "name": "Binomial & Poisson",
+      "notes_coverage": "Full",
+      "gap_note": "Cheat sheet already done",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "st-diagnostic",
+      "module": "ST",
+      "week": "4",
+      "name": "Diagnostic tests: sensitivity, specificity, PPV, NPV",
+      "notes_coverage": "Full",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "st-approx",
+      "module": "ST",
+      "week": "5",
+      "name": "Normal approximations (B→N, Po→N, B→Po) + continuity correction",
+      "notes_coverage": "Partial",
+      "gap_note": "Only on the cheat sheet. Asked in 2025 (with continuity correction) and 2026",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "st-sampdist",
+      "module": "ST",
+      "week": "5",
+      "name": "Sampling distributions, SE of mean & proportion, CLT",
+      "notes_coverage": "Full",
+      "gap_note": "Fix: rule of thumb is n(1−p) > 5, not > p",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "st-ci",
+      "module": "ST",
+      "week": "6",
+      "name": "Confidence intervals for a mean & a proportion; what drives width",
+      "notes_coverage": "Full",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "st-samplesize",
+      "module": "ST",
+      "week": "6",
+      "name": "Sample size calculation for a CI",
+      "notes_coverage": "Missing",
+      "gap_note": "Asked in the 2023, 2024 and 2026 papers",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "st-hyptest",
+      "module": "ST",
+      "week": "6",
+      "name": "Hypothesis testing: steps, p-values, Type I/II, one-sample z",
+      "notes_coverage": "Full",
+      "gap_note": "Add one- vs two-sided tests; 16 Nov lecture page is blank",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "st-ttests",
+      "module": "ST",
+      "week": "7",
+      "name": "t-tests: one-sample, two-sample (pooled), paired; t CIs",
+      "notes_coverage": "Full",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "st-twoprop",
+      "module": "ST",
+      "week": "7",
+      "name": "Comparing two proportions (z test)",
+      "notes_coverage": "Full",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "st-chisq",
+      "module": "ST",
+      "week": "7–8",
+      "name": "Chi-squared: distribution, test for independence, expected ≥ 5 rule",
+      "notes_coverage": "Full",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "st-correlation",
+      "module": "ST",
+      "week": "8",
+      "name": "Correlation: Pearson, covariance, Spearman's rho, causation",
+      "notes_coverage": "Partial",
+      "gap_note": "Note says 'watch lecture 13 pt 2'. Fix: Var(X), not Var(X,Y)",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "st-regression",
+      "module": "ST",
+      "week": "9–10",
+      "name": "Simple linear regression + reading Excel output + assumptions",
+      "notes_coverage": "Not taught yet",
+      "gap_note": "A full ~32-mark question in the 2024, 2025 and 2026 papers – top priority once taught",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fa-framework",
+      "module": "FA",
+      "week": "1",
+      "name": "Users, regulation (IASB/IFRS), Conceptual Framework, governance & agency",
+      "notes_coverage": "Missing",
+      "gap_note": "No lecture or directed-learning notes for FA at all",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fa-doubleentry",
+      "module": "FA",
+      "week": "2",
+      "name": "Accounting equation, capital vs revenue spend, double entry & T-accounts",
+      "notes_coverage": "Full",
+      "gap_note": "Seminars 1–2",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fa-tb",
+      "module": "FA",
+      "week": "3",
+      "name": "Balancing off, trial balance, TB → financial statements",
+      "notes_coverage": "Missing",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fa-accruals",
+      "module": "FA",
+      "week": "4",
+      "name": "Accruals & prepayments (matching concept)",
+      "notes_coverage": "Partial",
+      "gap_note": "Only the seminar approach notes",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fa-inventory",
+      "module": "FA",
+      "week": "4",
+      "name": "Inventory: FIFO, LIFO, AVCO; lower of cost & NRV (IAS 2)",
+      "notes_coverage": "Missing",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fa-depreciation",
+      "module": "FA",
+      "week": "5",
+      "name": "Depreciation (straight line, reducing balance), disposals (IAS 16)",
+      "notes_coverage": "Full",
+      "gap_note": "Seminar ledger work",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fa-baddebts",
+      "module": "FA",
+      "week": "5",
+      "name": "Irrecoverable debts & allowance for receivables (prudence)",
+      "notes_coverage": "Missing",
+      "gap_note": "Seminar Q left blank",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fa-companies",
+      "module": "FA",
+      "week": "6",
+      "name": "Company accounts: share capital, dividends, tax; IAS 1 formats; SOCE; true & fair",
+      "notes_coverage": "Missing",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fa-cashflow",
+      "module": "FA",
+      "week": "7",
+      "name": "Statement of cash flows, indirect method (IAS 7)",
+      "notes_coverage": "Full",
+      "gap_note": "Fix typo: operating profit is 355 (334 + 21 interest), not 335 – your 181 total is right",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fa-ratios1",
+      "module": "FA",
+      "week": "8",
+      "name": "Interpretation 1: horizontal, trend, vertical analysis; performance, liquidity, efficiency ratios",
+      "notes_coverage": "Missing",
+      "gap_note": "Lecture slides went up 27 Nov – write them up",
+      "confidence": null,
+      "practised": false
+    },
+    {
+      "key": "fa-ratios2",
+      "module": "FA",
+      "week": "9",
+      "name": "Interpretation 2: gearing & investor ratios",
+      "notes_coverage": "Not taught yet",
+      "gap_note": null,
+      "confidence": null,
+      "practised": false
+    }
+  ]
+}
