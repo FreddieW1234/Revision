@@ -187,12 +187,7 @@ function Shell({ settings, onUpdateSettings }) {
       <aside className="hidden md:flex w-[264px] shrink-0 flex-col sticky top-0 h-screen px-5 py-6 border-r border-line glass">
         <button onClick={() => go('today')} className="flex items-center gap-3 px-2 mb-9 cursor-pointer text-left">
           <BrandMark />
-          <span className="leading-tight">
-            <span className="block font-display font-bold text-[17px] tracking-tight text-ink">
-              Ledger
-            </span>
-            <span className="block text-[12px] text-muted">January 2027 exams</span>
-          </span>
+          <span className="font-display font-bold text-[19px] tracking-tight text-ink">Ledger</span>
         </button>
         <nav className="flex flex-col gap-1">
           {TABS.map((tab) => {
