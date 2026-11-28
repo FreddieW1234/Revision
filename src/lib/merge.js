@@ -56,7 +56,7 @@ function diff(existing, candidate) {
 function show(v) {
   if (v == null || v === '') return '—'
   const s = String(v)
-  return s.length > 40 ? s.slice(0, 37) + '…' : s
+  return s.length > 90 ? s.slice(0, 87) + '…' : s
 }
 
 /**

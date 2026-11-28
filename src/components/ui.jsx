@@ -124,6 +124,13 @@ const P = {
     </>
   ),
   minimise: <path d="M6 9l6 6 6-6" />,
+  // The Ledger mark: an L with a tick (same geometry as public/favicon.svg, on a 24px grid)
+  ledger: (
+    <>
+      <path d="M7.9 5.6v12h8.25" strokeWidth="2.6" />
+      <path d="M11.6 10.9l1.9 1.9 3.75-4.5" strokeWidth="1.9" strokeOpacity=".75" />
+    </>
+  ),
   book: (
     <>
       <path d="M12 6.5c-2-1.5-4.5-2-8-2v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2Z" />
