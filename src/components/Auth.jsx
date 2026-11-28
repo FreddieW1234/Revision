@@ -10,7 +10,7 @@ function Shell({ children }) {
           className="flex items-center justify-center w-12 h-12 rounded-2xl text-white mb-6"
           style={{ background: 'linear-gradient(135deg, #4d9bff, #1b5fc4)', boxShadow: '0 10px 24px -10px rgba(43,120,228,.6)' }}
         >
-          <Icon name="book" size={26} strokeWidth={2.1} />
+          <Icon name="ledger" size={48} />
         </span>
         {children}
       </div>

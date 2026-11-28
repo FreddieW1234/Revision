@@ -125,7 +125,7 @@ function BrandMark({ size = 36 }) {
         boxShadow: '0 8px 20px -8px rgba(43,120,228,.6), inset 0 1px 0 rgba(255,255,255,.3)',
       }}
     >
-      <Icon name="book" size={size * 0.56} strokeWidth={2.2} />
+      <Icon name="ledger" size={size} />
     </span>
   )
 }

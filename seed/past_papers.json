@@ -143,7 +143,7 @@
         },
         {
           "label": "B(b)",
-          "marks": 5.0,
+          "marks": 5,
           "topics": [
             "fm-npv-irr"
           ],
@@ -151,7 +151,7 @@
         },
         {
           "label": "B(c)",
-          "marks": 5.0,
+          "marks": 5,
           "topics": [
             "fm-npv-irr"
           ],
@@ -415,8 +415,103 @@
       "year": 2023,
       "title": "Introduction to Statistics – January 2023",
       "url": "https://warwick.ac.uk/services/exampapers/ib/2023/ib1490_exam_paper_january_2023.pdf",
-      "rubric": "3 compulsory questions (online open-book era). Q1 = 52 marks: two-sample test, sample size, box plots, contingency proportions, binomial…",
-      "questions": []
+      "rubric": "3 compulsory questions: Q1 52, Q2 26, Q3 22 marks (online open-book era, 2 hrs)",
+      "questions": [
+        {
+          "label": "Q1(a)",
+          "marks": 14,
+          "topics": [
+            "st-ttests",
+            "st-hyptest"
+          ],
+          "desc": "Two-sample test at 5%: is phone A rated higher than phone B (n=100 vs 50, means and SDs given)"
+        },
+        {
+          "label": "Q1(b)",
+          "marks": 4,
+          "topics": [
+            "st-samplesize"
+          ],
+          "desc": "Sample size to estimate the mean rating to within 0.2 with 98% confidence"
+        },
+        {
+          "label": "Q1(c)",
+          "marks": 8,
+          "topics": [
+            "st-descriptive",
+            "st-charts"
+          ],
+          "desc": "Compare two box plots; is a z test suitable in (a)?"
+        },
+        {
+          "label": "Q1(d)",
+          "marks": 6,
+          "topics": [
+            "st-probability"
+          ],
+          "desc": "Proportions and conditional proportions from a 2×2 contingency table"
+        },
+        {
+          "label": "Q1(e)",
+          "marks": 12,
+          "topics": [
+            "st-binpois",
+            "st-approx"
+          ],
+          "desc": "Probability at least half of 150 participants buy (binomial / normal approximation)"
+        },
+        {
+          "label": "Q1(f)",
+          "marks": 8,
+          "topics": [
+            "st-twoprop"
+          ],
+          "desc": "Name the two-proportion z test and state its steps and formulas (no calculation)"
+        },
+        {
+          "label": "Q2(a)",
+          "marks": 6,
+          "topics": [
+            "st-twoprop",
+            "st-hyptest"
+          ],
+          "desc": "Interpret a two-proportion z test result (z = 2.16)"
+        },
+        {
+          "label": "Q2(b)",
+          "marks": 20,
+          "topics": [
+            "st-chisq"
+          ],
+          "desc": "Chi-squared test on a 2×2 table (brand by sex) and discuss findings"
+        },
+        {
+          "label": "Q3(a)(i)",
+          "marks": 8,
+          "topics": [
+            "st-regression"
+          ],
+          "desc": "Write the fitted equation from Excel output; interpret coefficients and their significance"
+        },
+        {
+          "label": "Q3(a)(ii)",
+          "marks": 8,
+          "topics": [
+            "st-regression",
+            "st-ci"
+          ],
+          "desc": "95% confidence intervals for intercept and slope, and what they mean"
+        },
+        {
+          "label": "Q3(b)",
+          "marks": 6,
+          "topics": [
+            "st-regression",
+            "st-correlation"
+          ],
+          "desc": "Other name for R², interpret it and comment on goodness of fit"
+        }
+      ]
     },
     {
       "module": "ST",
@@ -424,8 +519,116 @@
       "year": 2022,
       "title": "Introduction to Statistics – January 2022",
       "url": "https://warwick.ac.uk/services/exampapers/ib/2022/ib1490_exam_paper_january_2022.pdf",
-      "rubric": "3 compulsory questions (online open-book era)",
-      "questions": []
+      "rubric": "3 compulsory questions: Q1 20, Q2 40, Q3 40 marks (online open-book era, 2 hrs)",
+      "questions": [
+        {
+          "label": "Q1(a)",
+          "marks": 7,
+          "topics": [
+            "st-probability"
+          ],
+          "desc": "Simple, joint and conditional probabilities from a 2×2 table (age by smoking)"
+        },
+        {
+          "label": "Q1(b)",
+          "marks": 3,
+          "topics": [
+            "st-hyptest"
+          ],
+          "desc": "What a two-sided test is and why it fits here"
+        },
+        {
+          "label": "Q1(c)",
+          "marks": 7,
+          "topics": [
+            "st-ttests",
+            "st-hyptest"
+          ],
+          "desc": "Identify the test from t and df output and deduce the p-value"
+        },
+        {
+          "label": "Q1(d)",
+          "marks": 3,
+          "topics": [
+            "st-ttests"
+          ],
+          "desc": "Assumptions of the two-sample t test"
+        },
+        {
+          "label": "Q2(a)",
+          "marks": 18,
+          "topics": [
+            "st-chisq"
+          ],
+          "desc": "Chi-squared test of association on a 2×2 table at 5%, no continuity correction"
+        },
+        {
+          "label": "Q2(b)",
+          "marks": 11,
+          "topics": [
+            "st-normal"
+          ],
+          "desc": "Normal distribution: probability a student fails (score < 40%) and interpretation"
+        },
+        {
+          "label": "Q2(c)",
+          "marks": 8,
+          "topics": [
+            "st-ci"
+          ],
+          "desc": "95% confidence interval for a mean (n=856)"
+        },
+        {
+          "label": "Q2(d)",
+          "marks": 3,
+          "topics": [
+            "st-ci",
+            "st-hyptest"
+          ],
+          "desc": "Compare two confidence intervals: evidence the mean has changed?"
+        },
+        {
+          "label": "Q3(a)",
+          "marks": 7,
+          "topics": [
+            "st-descriptive"
+          ],
+          "desc": "Mean and median; skew or outliers?"
+        },
+        {
+          "label": "Q3(b)",
+          "marks": 6,
+          "topics": [
+            "st-correlation",
+            "st-charts"
+          ],
+          "desc": "Describe a scatter plot; is Pearson's correlation sensible?"
+        },
+        {
+          "label": "Q3(c)",
+          "marks": 10,
+          "topics": [
+            "st-correlation"
+          ],
+          "desc": "Calculate Pearson's r and the coefficient of determination; interpret"
+        },
+        {
+          "label": "Q3(d)",
+          "marks": 7,
+          "topics": [
+            "st-regression"
+          ],
+          "desc": "Write the fitted regression equation from Excel output"
+        },
+        {
+          "label": "Q3(e)",
+          "marks": 10,
+          "topics": [
+            "st-regression"
+          ],
+          "desc": "Critically appraise a manager's write-up of the regression"
+        }
+      ]
     },
     {
       "module": "FA",
@@ -474,8 +677,63 @@
       "year": 2025,
       "title": "Accounting for Business (IB1460) – January 2025 – use Q1–3A only",
       "url": "https://warwick.ac.uk/services/exampapers/ib/2025/ib1460_exam_paper_january_2025.pdf",
-      "rubric": "Stand-in paper; check which questions are financial accounting before attempting",
-      "questions": []
+      "rubric": "Stand-in paper: use Q1, Q2 and Q3 part a only (53 marks). Q3 part b onwards is management accounting, not on IB124",
+      "questions": [
+        {
+          "label": "Q1(a)",
+          "marks": 17,
+          "topics": [
+            "fa-tb",
+            "fa-accruals",
+            "fa-inventory",
+            "fa-depreciation",
+            "fa-companies"
+          ],
+          "desc": "Profit and loss account from a trial balance: prepayment, inventory below cost (NRV), straight-line and reducing-balance depreciation"
+        },
+        {
+          "label": "Q1(b)",
+          "marks": 3,
+          "topics": [
+            "fa-inventory"
+          ],
+          "desc": "Effect of LIFO, FIFO and AVCO on inventory value when prices are rising"
+        },
+        {
+          "label": "Q2(a)",
+          "marks": 16,
+          "topics": [
+            "fa-companies",
+            "fa-tb",
+            "fa-depreciation"
+          ],
+          "desc": "Statement of financial position from the same trial balance"
+        },
+        {
+          "label": "Q2(b)",
+          "marks": 4,
+          "topics": [
+            "fa-ratios2"
+          ],
+          "desc": "Two ratios of particular interest to shareholders, and why"
+        },
+        {
+          "label": "Q3A(a)",
+          "marks": 10,
+          "topics": [
+            "fa-cashflow"
+          ],
+          "desc": "Net cash from operating activities (indirect method) from two years' figures"
+        },
+        {
+          "label": "Q3A(b)",
+          "marks": 3,
+          "topics": [
+            "fa-cashflow"
+          ],
+          "desc": "A key purpose of the statement of cash flows and its benefit"
+        }
+      ]
     },
     {
       "module": "FA",
@@ -483,8 +741,64 @@
       "year": 2024,
       "title": "Accounting for Business (IB1460) – January 2024 – use Q1–3A only",
       "url": "https://warwick.ac.uk/services/exampapers/ib/2024/ib1460_exam_paper_january_2024.pdf",
-      "rubric": "Stand-in paper; check which questions are financial accounting before attempting",
-      "questions": []
+      "rubric": "Stand-in paper: use Q1, Q2 and Q3 part a only (53 marks). Q3 part b onwards is management accounting or investment appraisal, not on IB124",
+      "questions": [
+        {
+          "label": "Q1(a)",
+          "marks": 17,
+          "topics": [
+            "fa-tb",
+            "fa-accruals",
+            "fa-inventory",
+            "fa-depreciation",
+            "fa-companies"
+          ],
+          "desc": "Income statement from a trial balance: accrued rent, prepaid admin, closing inventory, depreciation"
+        },
+        {
+          "label": "Q1(b)",
+          "marks": 3,
+          "topics": [
+            "fa-companies"
+          ],
+          "desc": "How brands and goodwill arise on a competitor's statement of financial position (intangibles)"
+        },
+        {
+          "label": "Q2(a)",
+          "marks": 10,
+          "topics": [
+            "fa-companies",
+            "fa-tb"
+          ],
+          "desc": "Statement of financial position from the same trial balance"
+        },
+        {
+          "label": "Q2(b)",
+          "marks": 10,
+          "topics": [
+            "fa-ratios1",
+            "fa-ratios2"
+          ],
+          "desc": "EPS, gearing, interest cover, ROCE, quick ratio and gross margin, each with a one-line comment"
+        },
+        {
+          "label": "Q3A(i)",
+          "marks": 10,
+          "topics": [
+            "fa-cashflow"
+          ],
+          "desc": "Net cash from operating activities with accrued interest and a dividend paid"
+        },
+        {
+          "label": "Q3A(ii)",
+          "marks": 3,
+          "topics": [
+            "fa-cashflow",
+            "fa-accruals"
+          ],
+          "desc": "Three reasons profit and net cash flow can differ"
+        }
+      ]
     }
   ]
 }
