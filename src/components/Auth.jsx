@@ -50,7 +50,6 @@ export function SignIn() {
 
   return (
     <Shell>
-      <p className="eyebrow mb-3">January 2027 exams</p>
       <h1 className="font-display text-3xl font-bold text-ink mb-2">Ledger</h1>
       <p className="text-muted text-[14.5px] mb-7">Sign in with a link sent to your email. No password needed.</p>
       {!sent ? (
