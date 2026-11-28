@@ -1,4 +1,4 @@
-# Revision Tracker – uni edition (January 2027)
+# Ledger – uni revision tracker (January 2027)
 
 A personal revision tracker for first-year BSc Accounting & Finance at WBS:
 Financial Management (IB1140), Introduction to Financial Accounting (IB1240),

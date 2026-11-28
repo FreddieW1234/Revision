@@ -189,7 +189,7 @@ function Shell({ settings, onUpdateSettings }) {
           <BrandMark />
           <span className="leading-tight">
             <span className="block font-display font-bold text-[17px] tracking-tight text-ink">
-              Revision <span className="text-accent">Tracker</span>
+              Ledger
             </span>
             <span className="block text-[12px] text-muted">January 2027 exams</span>
           </span>

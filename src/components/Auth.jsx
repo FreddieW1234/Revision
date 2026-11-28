@@ -7,7 +7,7 @@ function Shell({ children }) {
     <div className="relative z-[1] min-h-screen flex items-center justify-center p-6">
       <div className="pop-in max-w-md w-full card shadow-float p-8 sm:p-10">
         <span
-          className="inline-flex items-center justify-center w-12 h-12 rounded-2xl text-white mb-6"
+          className="flex items-center justify-center w-12 h-12 rounded-2xl text-white mb-6"
           style={{ background: 'linear-gradient(135deg, #4d9bff, #1b5fc4)', boxShadow: '0 10px 24px -10px rgba(43,120,228,.6)' }}
         >
           <Icon name="book" size={26} strokeWidth={2.1} />
@@ -51,7 +51,7 @@ export function SignIn() {
   return (
     <Shell>
       <p className="eyebrow mb-3">January 2027 exams</p>
-      <h1 className="font-display text-3xl font-bold text-ink mb-2">Revision Tracker</h1>
+      <h1 className="font-display text-3xl font-bold text-ink mb-2">Ledger</h1>
       <p className="text-muted text-[14.5px] mb-7">Sign in with a link sent to your email. No password needed.</p>
       {!sent ? (
         <form onSubmit={sendLink} className="space-y-3">
@@ -102,7 +102,7 @@ export function SignIn() {
 export function SetupScreen() {
   return (
     <Shell>
-      <h1 className="font-display text-3xl font-bold text-ink mb-2">Revision Tracker</h1>
+      <h1 className="font-display text-3xl font-bold text-ink mb-2">Ledger</h1>
       <p className="text-muted text-[14px] mb-4">
         The app isn't connected to a database yet. Add these two lines to a file called{' '}
         <code className="bg-surface-3 text-accent px-1.5 py-0.5 rounded">.env</code> in the project folder (or to
