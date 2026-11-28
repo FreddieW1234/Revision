@@ -1,0 +1,142 @@
+{
+  "exported": "2026-11-28",
+  "exam_period": {
+    "start": "2027-01-11",
+    "end": "2027-01-15",
+    "timetable_published": "expected w/c 30 Nov 2026; personalised w/c 7 Dec 2026",
+    "source": "https://warwick.ac.uk/services/academicoffice/examinations/students/examination_dates/"
+  },
+  "term": {
+    "autumn_ends": "2026-12-12",
+    "spring_starts": "2027-01-11"
+  },
+  "modules": [
+    {
+      "key": "FM",
+      "code": "IB1140",
+      "name": "Financial Management",
+      "leader": "Dr Sarah Wang (wks 6–10), Dr Xuelai Li (wks 1–5)",
+      "mywbs_id": 378154,
+      "mywbs_url": "https://my.wbs.ac.uk/-/academic/378154/home/",
+      "color": "indigo",
+      "exam_format": "2 hrs, in person, calculator allowed. 2025/26 papers: Section A short written answers (25), Section B one compulsory long question (25), Section C answer 2 of 3 (50). 2024 paper had a different layout (A 30 marks + 3 of 4 B questions). Formula sheet only gives: growing annuity, 2-asset portfolio return & variance, covariance — memorise everything else.",
+      "assessments": [
+        {
+          "name": "Participation",
+          "kind": "participation",
+          "weight": 0.1,
+          "due": "2026-12-14T12:00"
+        },
+        {
+          "name": "Exam",
+          "kind": "exam",
+          "weight": 0.9,
+          "due": null,
+          "due_note": "Jan exam period 11–15 Jan 2027, day TBC"
+        }
+      ]
+    },
+    {
+      "key": "FA",
+      "code": "IB1240",
+      "name": "Introduction to Financial Accounting",
+      "leader": "Bobbie Retallack",
+      "mywbs_id": 378162,
+      "mywbs_url": "https://my.wbs.ac.uk/-/academic/378162/home/",
+      "color": "emerald",
+      "exam_format": "In-person exam, format not published and no past papers exist under IB124/IB1240. Closest practice: IB1460 Accounting for Business Q1–3A (statements from a trial balance with adjustments; ratios + commentary).",
+      "assessments": [
+        {
+          "name": "SmartBook weekly reading & quizzes",
+          "kind": "quiz",
+          "weight": 0.3,
+          "due": "2026-12-14T12:00"
+        },
+        {
+          "name": "Exam",
+          "kind": "exam",
+          "weight": 0.7,
+          "due": null,
+          "due_note": "Jan exam period 11–15 Jan 2027, day TBC"
+        }
+      ]
+    },
+    {
+      "key": "ST",
+      "code": "IB1490",
+      "name": "Introduction to Statistics",
+      "leader": "Dr Wenjuan Zhang",
+      "mywbs_id": 378364,
+      "mywbs_url": "https://my.wbs.ac.uk/-/academic/378364/home/",
+      "color": "amber",
+      "exam_format": "2 hrs, open book, in person. 3 compulsory questions of ~33 marks: (1) probability & distributions, (2) confidence intervals & tests incl. sample size, (3) simple linear regression from Excel output (every year 2024–26). Formula sheet + t, chi-squared and normal tables provided. Lots of marks for interpretation.",
+      "assessments": [
+        {
+          "name": "Individual assignment",
+          "kind": "coursework",
+          "weight": 0.1,
+          "due": "2026-11-23T12:00",
+          "status": "done",
+          "note": "Submitted 6 Nov; provisional mark due 21 Dec"
+        },
+        {
+          "name": "Participation (directed-learning quizzes)",
+          "kind": "participation",
+          "weight": 0.1,
+          "due": "2026-12-14T12:00"
+        },
+        {
+          "name": "Exam",
+          "kind": "exam",
+          "weight": 0.8,
+          "due": null,
+          "due_note": "Jan exam period 11–15 Jan 2027, day TBC"
+        }
+      ]
+    },
+    {
+      "key": "CORE",
+      "code": "IB1450",
+      "name": "CORE: Foundations, Skills and Debates",
+      "leader": "Mark Johnson, Juan Lopez-Cotarelo",
+      "mywbs_id": 378355,
+      "mywbs_url": "https://my.wbs.ac.uk/-/academic/378355/home/",
+      "color": "rose",
+      "exam_format": "No exam. Group report + individual essay with inquiry log.",
+      "assessments": [
+        {
+          "name": "Group report",
+          "kind": "coursework",
+          "weight": 0.2,
+          "due": "2026-12-03T12:00",
+          "note": "Peer assessment adjusts 20% of this mark"
+        },
+        {
+          "name": "Peer assessment",
+          "kind": "coursework",
+          "weight": null,
+          "due": "2026-12-10T12:00"
+        },
+        {
+          "name": "Participation",
+          "kind": "participation",
+          "weight": 0.1,
+          "due": "2026-12-14T12:00"
+        },
+        {
+          "name": "Individual essay + inquiry log",
+          "kind": "coursework",
+          "weight": 0.7,
+          "due": "2027-01-25T12:00"
+        }
+      ]
+    }
+  ],
+  "other_modules_on_mywbs_not_in_scope": [
+    "IB1220 Business Analytics",
+    "IB1130 Business Law",
+    "EC1310 Economics for Business",
+    "IB1160 Foundations of Management Accounting",
+    "IB1PR0 PRACTICE for Success Toolkit"
+  ]
+}

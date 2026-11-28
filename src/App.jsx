@@ -1,17 +1,32 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { supabaseConfigured } from './supabaseClient'
-import TopicTracker from './components/TopicTracker'
-import StudySessionLogger from './components/StudySessionLogger'
-import ExamCountdown from './components/ExamCountdown'
+import { LOCAL_MODE } from './lib/db'
+import { StoreProvider, useStore } from './data/store'
+import { ThemeCtx, ToastProvider, Loading, Card, Icon, Segmented, btn } from './components/ui'
+import { TimerProvider, TimerOverlay } from './components/Timer'
+import { SignIn, SetupScreen } from './components/Auth'
+import { useAuthUser } from './lib/auth'
+import { initSmooth, scrollToTop } from './lib/smooth'
+import { SEED_INFO } from './lib/seed'
+import { isoDate, daysBetween } from './lib/dates'
+import Today from './components/Today'
+import Plan from './components/Plan'
+import Topics from './components/Topics'
+import PastPapers from './components/PastPapers'
+import Deadlines from './components/Deadlines'
+import Sessions from './components/Sessions'
 import Analytics from './components/Analytics'
 import Settings from './components/Settings'
 
-const tabs = [
-  { id: 'topics', label: 'Topics', icon: '📚' },
-  { id: 'sessions', label: 'Sessions', icon: '⏱️' },
-  { id: 'exams', label: 'Exams', icon: '📅' },
-  { id: 'analytics', label: 'Analytics', icon: '📊' },
-  { id: 'settings', label: 'Settings', icon: '⚙️' },
+const TABS = [
+  { id: 'today', label: 'Today', icon: 'today', mobile: true },
+  { id: 'plan', label: 'Plan', icon: 'plan', mobile: true },
+  { id: 'topics', label: 'Topics', icon: 'topics', mobile: true },
+  { id: 'papers', label: 'Past papers', short: 'Papers', icon: 'papers', mobile: true },
+  { id: 'deadlines', label: 'Deadlines & exams', short: 'Deadlines', icon: 'deadlines' },
+  { id: 'sessions', label: 'Sessions', icon: 'sessions' },
+  { id: 'analytics', label: 'Analytics', icon: 'analytics' },
+  { id: 'settings', label: 'Settings', icon: 'settings' },
 ]
 
 const DEFAULT_SETTINGS = {
@@ -25,7 +40,9 @@ function loadSettings() {
   try {
     const stored = localStorage.getItem('revision-settings')
     if (stored) return { ...DEFAULT_SETTINGS, ...JSON.parse(stored) }
-  } catch {}
+  } catch {
+    /* ignore */
+  }
   return { ...DEFAULT_SETTINGS }
 }
 
@@ -36,10 +53,15 @@ function resolveTheme(settings) {
   return hour >= settings.lightStart && hour < settings.lightEnd ? 'light' : 'dark'
 }
 
+function tabFromHash() {
+  const id = window.location.hash.replace('#', '')
+  return TABS.some((t) => t.id === id) ? id : 'today'
+}
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState('topics')
   const [settings, setSettings] = useState(loadSettings)
-  const [theme, setTheme] = useState(() => resolveTheme(loadSettings()))
+  const [tick, setTick] = useState(0)
+  const theme = useMemo(() => resolveTheme(settings), [settings, tick]) // eslint-disable-line react-hooks/exhaustive-deps
 
   function updateSettings(patch) {
     setSettings((prev) => {
@@ -50,149 +72,295 @@ export default function App() {
   }
 
   useEffect(() => {
-    setTheme(resolveTheme(settings))
-    if (settings.themeMode === 'auto') {
-      const interval = setInterval(
-        () => setTheme(resolveTheme(settings)),
-        60000
-      )
-      return () => clearInterval(interval)
-    }
-  }, [settings])
+    if (settings.themeMode !== 'auto') return
+    const interval = setInterval(() => setTick((t) => t + 1), 60000)
+    return () => clearInterval(interval)
+  }, [settings.themeMode])
 
   useEffect(() => {
-    const root = document.documentElement
-    const meta = document.querySelector('meta[name="theme-color"]')
-    if (theme === 'light') {
-      root.classList.add('light-theme')
-      document.body.style.backgroundColor = '#f8fafc'
-      if (meta) meta.setAttribute('content', '#f8fafc')
-    } else {
-      root.classList.remove('light-theme')
-      document.body.style.backgroundColor = '#030712'
-      if (meta) meta.setAttribute('content', '#030712')
-    }
+    document.documentElement.classList.toggle('dark', theme === 'dark')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#060b15' : '#f4f7fb')
   }, [theme])
 
-  if (!supabaseConfigured) {
-    return <SetupScreen />
-  }
+  useEffect(() => {
+    initSmooth()
+  }, [])
+
+  if (!supabaseConfigured && !LOCAL_MODE) return <SetupScreen />
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 flex">
-      {/* Sidebar */}
-      <aside className="hidden md:flex w-64 flex-col bg-gray-900 border-r border-gray-800 p-6 gap-2 shrink-0">
-        <h1 className="text-xl font-bold text-white mb-8 tracking-tight">
-          Revision Tracker
-        </h1>
-        <nav className="flex flex-col gap-1">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-3 px-4 py-2.5 rounded-lg text-left text-sm font-medium transition-colors cursor-pointer ${
-                activeTab === tab.id
-                  ? 'bg-indigo-600 text-white'
-                  : 'text-gray-400 hover:bg-gray-800 hover:text-gray-200'
-              }`}
-            >
-              <span className="text-lg">{tab.icon}</span>
-              {tab.label}
-            </button>
-          ))}
-        </nav>
-      </aside>
-
-      {/* Mobile tabs */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-gray-900 border-t border-gray-800 flex z-50">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className={`flex-1 flex flex-col items-center gap-1 py-3 text-xs font-medium transition-colors cursor-pointer ${
-              activeTab === tab.id
-                ? 'text-indigo-400'
-                : 'text-gray-500'
-            }`}
-          >
-            <span className="text-xl">{tab.icon}</span>
-            {tab.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Main content */}
-      <main className="flex-1 px-4 py-6 md:px-6 md:py-8 pb-20 md:pb-8 overflow-y-auto">
-        <h1 className="md:hidden text-lg font-bold text-white mb-4">
-          Revision Tracker
-        </h1>
-        <div className="w-full">
-          {activeTab === 'topics' && <TopicTracker />}
-          {activeTab === 'sessions' && <StudySessionLogger />}
-          {activeTab === 'exams' && (
-            <ExamCountdown urgencyDays={settings.examUrgencyDays} />
-          )}
-          {activeTab === 'analytics' && <Analytics />}
-          {activeTab === 'settings' && (
-            <Settings settings={settings} onUpdate={updateSettings} />
-          )}
+    <ThemeCtx.Provider value={theme}>
+      <ToastProvider>
+        <div className="bg-glow" aria-hidden="true">
+          <span className="g1" />
+          <span className="g2" />
         </div>
-      </main>
+        <AuthGate settings={settings} onUpdateSettings={updateSettings} />
+      </ToastProvider>
+    </ThemeCtx.Provider>
+  )
+}
+
+function AuthGate(props) {
+  const user = useAuthUser()
+  if (user === undefined) return <div className="min-h-screen" />
+  if (!user) return <SignIn />
+  return (
+    <StoreProvider user={user}>
+      <TimerProvider>
+        <Shell {...props} />
+      </TimerProvider>
+    </StoreProvider>
+  )
+}
+
+function BrandMark({ size = 36 }) {
+  return (
+    <span
+      className="inline-flex items-center justify-center rounded-[11px] text-white shrink-0"
+      style={{
+        width: size,
+        height: size,
+        background: 'linear-gradient(135deg, #4d9bff, #1b5fc4)',
+        boxShadow: '0 8px 20px -8px rgba(43,120,228,.6), inset 0 1px 0 rgba(255,255,255,.3)',
+      }}
+    >
+      <Icon name="book" size={size * 0.56} strokeWidth={2.2} />
+    </span>
+  )
+}
+
+function ExamCountdownMini() {
+  const { index } = useStore()
+  if (!index) return null
+  const today = isoDate()
+  const dated = index.exams.filter((e) => e.exam_date && e.exam_date >= today).sort((a, b) => a.exam_date.localeCompare(b.exam_date))
+  const next = dated[0]
+  const target = next ? next.exam_date : SEED_INFO.examPeriod?.start
+  if (!target) return null
+  const days = daysBetween(today, target)
+  if (days < 0) return null
+  return (
+    <div className="rounded-2xl p-4 bg-accent-soft border border-line">
+      <p className="text-[11px] uppercase tracking-[0.09em] font-semibold text-accent">{next ? `Next exam · ${next.module.key === 'ST' ? 'Stats' : next.module.key}` : 'Exam week'}</p>
+      <p className="font-display text-3xl font-bold text-ink mt-1 tabular-nums">
+        {days}
+        <span className="text-base font-semibold text-muted ml-1.5">day{days === 1 ? '' : 's'}</span>
+      </p>
     </div>
   )
 }
 
-function SetupScreen() {
+function Shell({ settings, onUpdateSettings }) {
+  const [activeTab, setActiveTab] = useState(tabFromHash)
+  const [moreOpen, setMoreOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const store = useStore()
+
+  useEffect(() => {
+    const onHash = () => {
+      setActiveTab(tabFromHash())
+      scrollToTop()
+    }
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    window.addEventListener('hashchange', onHash)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('hashchange', onHash)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+
+  function go(id) {
+    setMoreOpen(false)
+    if (window.location.hash !== `#${id}`) window.history.pushState(null, '', `#${id}`)
+    setActiveTab(id)
+    scrollToTop()
+  }
+
+  const current = TABS.find((t) => t.id === activeTab)
+  const moreActive = !current?.mobile
+
   return (
-    <div className="min-h-screen bg-gray-950 flex items-center justify-center p-6">
-      <div className="max-w-lg w-full bg-gray-900 border border-gray-800 rounded-2xl p-8">
-        <h1 className="text-2xl font-bold text-white mb-2">
-          Revision Tracker
-        </h1>
-        <p className="text-gray-400 mb-6">
-          Supabase is not configured yet. Create a{' '}
-          <code className="bg-gray-800 text-indigo-400 px-1.5 py-0.5 rounded text-sm">
-            .env
-          </code>{' '}
-          file in the project root with your credentials:
-        </p>
-        <pre className="bg-gray-800 border border-gray-700 rounded-lg p-4 text-sm text-gray-300 overflow-x-auto mb-6">
-{`VITE_SUPABASE_URL=https://your-project-id.supabase.co
-VITE_SUPABASE_ANON_KEY=your-anon-key-here`}
-        </pre>
-        <div className="space-y-3 text-sm text-gray-400">
-          <p>
-            <span className="text-white font-medium">1.</span> Create a project
-            at{' '}
-            <a
-              href="https://supabase.com"
-              target="_blank"
-              rel="noreferrer"
-              className="text-indigo-400 underline"
+    <div className="relative z-[1] min-h-screen text-ink flex">
+      {/* Sidebar */}
+      <aside className="hidden md:flex w-[264px] shrink-0 flex-col sticky top-0 h-screen px-5 py-6 border-r border-line glass">
+        <button onClick={() => go('today')} className="flex items-center gap-3 px-2 mb-9 cursor-pointer text-left">
+          <BrandMark />
+          <span className="leading-tight">
+            <span className="block font-display font-bold text-[17px] tracking-tight text-ink">
+              Revision <span className="text-accent">Tracker</span>
+            </span>
+            <span className="block text-[12px] text-muted">January 2027 exams</span>
+          </span>
+        </button>
+        <nav className="flex flex-col gap-1">
+          {TABS.map((tab) => {
+            const on = activeTab === tab.id
+            return (
+              <button
+                key={tab.id}
+                onClick={() => go(tab.id)}
+                className={`group relative flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-[14px] font-medium transition-all duration-300 cursor-pointer ${
+                  on ? 'bg-surface text-ink shadow-card border border-line' : 'text-muted hover:text-ink hover:bg-surface-3 border border-transparent'
+                }`}
+              >
+                <span className={`transition-colors ${on ? 'text-accent' : 'text-subtle group-hover:text-ink'}`}>
+                  <Icon name={tab.icon} size={19} />
+                </span>
+                {tab.label}
+                {on && <span className="absolute right-3 w-1.5 h-1.5 rounded-full bg-accent" />}
+              </button>
+            )
+          })}
+        </nav>
+        <div className="mt-auto space-y-4">
+          <ExamCountdownMini />
+          <Segmented
+            value={settings.themeMode}
+            onChange={(m) => onUpdateSettings({ themeMode: m })}
+            options={[
+              { value: 'auto', icon: 'auto', label: '' },
+              { value: 'light', icon: 'sun', label: '' },
+              { value: 'dark', icon: 'moon', label: '' },
+            ]}
+            className="w-full justify-between [&>button]:flex-1 [&>button]:justify-center"
+          />
+          {LOCAL_MODE && <p className="text-[11px] text-amber-500 px-1">Local test data (not Supabase)</p>}
+        </div>
+      </aside>
+
+      {/* Mobile top bar */}
+      <div
+        className={`md:hidden fixed top-0 inset-x-0 z-40 pt-[env(safe-area-inset-top)] transition-all duration-300 ${
+          scrolled ? 'glass border-b border-line' : 'border-b border-transparent'
+        }`}
+      >
+        <div className="h-14 px-4 flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <BrandMark size={30} />
+            <span
+              className={`font-display font-bold text-[15px] tracking-tight transition-opacity duration-300 ${scrolled ? 'opacity-100' : 'opacity-0'}`}
             >
-              supabase.com
-            </a>
-          </p>
-          <p>
-            <span className="text-white font-medium">2.</span> Run the SQL from{' '}
-            <code className="bg-gray-800 text-indigo-400 px-1.5 py-0.5 rounded text-sm">
-              supabase-schema.sql
-            </code>{' '}
-            in the SQL Editor
-          </p>
-          <p>
-            <span className="text-white font-medium">3.</span> Copy your URL and
-            anon key from Settings → API
-          </p>
-          <p>
-            <span className="text-white font-medium">4.</span> Restart the dev
-            server after saving{' '}
-            <code className="bg-gray-800 text-indigo-400 px-1.5 py-0.5 rounded text-sm">
-              .env
-            </code>
-          </p>
+              {current?.label}
+            </span>
+          </div>
         </div>
       </div>
+
+      {/* Mobile bottom tabs */}
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-50 glass border-t border-line pb-[env(safe-area-inset-bottom)]">
+        <div className="flex px-2 pt-1.5 pb-1">
+          {TABS.filter((t) => t.mobile).map((tab) => {
+            const on = activeTab === tab.id && !moreOpen
+            return (
+              <button
+                key={tab.id}
+                onClick={() => go(tab.id)}
+                className={`flex-1 flex flex-col items-center gap-1 py-1.5 text-[10.5px] font-semibold cursor-pointer transition-colors ${
+                  on ? 'text-accent' : 'text-subtle'
+                }`}
+              >
+                <span className={`px-4 py-1 rounded-full transition-all duration-300 ${on ? 'bg-accent-soft' : ''}`}>
+                  <Icon name={tab.icon} size={21} />
+                </span>
+                {tab.short || tab.label}
+              </button>
+            )
+          })}
+          <button
+            onClick={() => setMoreOpen((o) => !o)}
+            className={`flex-1 flex flex-col items-center gap-1 py-1.5 text-[10.5px] font-semibold cursor-pointer ${
+              moreOpen || moreActive ? 'text-accent' : 'text-subtle'
+            }`}
+          >
+            <span className={`px-4 py-1 rounded-full transition-all duration-300 ${moreOpen || moreActive ? 'bg-accent-soft' : ''}`}>
+              <Icon name="more" size={21} />
+            </span>
+            More
+          </button>
+        </div>
+      </nav>
+      {moreOpen && (
+        <div className="md:hidden fixed inset-0 z-40 bg-black/30 fade-in" onClick={() => setMoreOpen(false)}>
+          <div
+            className="pop-in absolute bottom-[calc(5rem+env(safe-area-inset-bottom))] left-3 right-3 card p-2 shadow-float"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {TABS.filter((t) => !t.mobile).map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => go(tab.id)}
+                className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left text-[15px] font-medium cursor-pointer transition-colors ${
+                  activeTab === tab.id ? 'bg-accent-soft text-accent' : 'text-ink hover:bg-surface-3'
+                }`}
+              >
+                <Icon name={tab.icon} size={20} />
+                {tab.label}
+                <Icon name="right" size={16} className="ml-auto text-subtle" />
+              </button>
+            ))}
+            <div className="px-3 pt-2 pb-1">
+              <Segmented
+                value={settings.themeMode}
+                onChange={(m) => onUpdateSettings({ themeMode: m })}
+                options={[
+                  { value: 'auto', icon: 'auto', label: 'Auto' },
+                  { value: 'light', icon: 'sun', label: 'Light' },
+                  { value: 'dark', icon: 'moon', label: 'Dark' },
+                ]}
+                className="w-full [&>button]:flex-1 [&>button]:justify-center"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Main content */}
+      <main className="flex-1 min-w-0 px-4 pt-[calc(4.5rem+env(safe-area-inset-top))] md:pt-12 pb-[calc(7rem+env(safe-area-inset-bottom))] md:pb-16 md:px-10 lg:px-14">
+        <div key={activeTab} className="w-full max-w-[1120px] mx-auto">
+          {store.error ? (
+            <Card className="p-6">
+              <p className="text-red-500 text-sm mb-4">Couldn't load your data: {store.error}</p>
+              <button onClick={store.reload} className={btn.primary}>
+                Try again
+              </button>
+            </Card>
+          ) : !store.data ? (
+            <Loading />
+          ) : store.isEmpty && activeTab !== 'settings' ? (
+            <EmptyState onGo={() => go('settings')} />
+          ) : (
+            <>
+              {activeTab === 'today' && <Today onGo={go} />}
+              {activeTab === 'plan' && <Plan />}
+              {activeTab === 'topics' && <Topics />}
+              {activeTab === 'papers' && <PastPapers />}
+              {activeTab === 'deadlines' && <Deadlines urgencyDays={settings.examUrgencyDays} />}
+              {activeTab === 'sessions' && <Sessions />}
+              {activeTab === 'analytics' && <Analytics />}
+              {activeTab === 'settings' && <Settings settings={settings} onUpdate={onUpdateSettings} />}
+            </>
+          )}
+        </div>
+      </main>
+      <TimerOverlay />
+    </div>
+  )
+}
+
+function EmptyState({ onGo }) {
+  return (
+    <div className="max-w-xl" data-reveal="">
+      <p className="eyebrow mb-3">Getting started</p>
+      <h1 className="font-display text-4xl font-bold mb-3">Let's load your revision plan.</h1>
+      <p className="text-muted mb-6">
+        Your account is empty. Load the starting data – your modules and deadlines, 49 topics, the day-by-day plan and 11 past
+        papers – from Settings.
+      </p>
+      <button onClick={onGo} className={btn.primary}>
+        Go to Settings <Icon name="arrow" size={16} />
+      </button>
     </div>
   )
 }

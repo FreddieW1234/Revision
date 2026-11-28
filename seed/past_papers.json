@@ -1,0 +1,490 @@
+{
+  "exported": "2026-11-28",
+  "portal": "https://warwick.ac.uk/services/exampapers/?q=IB1140&department=&year=",
+  "note": "Links need Warwick sign-in. No mark schemes are published. Do NOT commit the PDFs to the repo.",
+  "papers": [
+    {
+      "module": "FM",
+      "code": "IB1140",
+      "year": 2026,
+      "title": "Financial Management – January 2026",
+      "url": "https://warwick.ac.uk/services/exampapers/ib/2026/ib1140_exam-paper_january-2026-4.pdf",
+      "rubric": "All of A (25), all of B (25), 2 of 3 in C (25 each)",
+      "questions": [
+        {
+          "label": "A1",
+          "marks": 12,
+          "topics": [
+            "fm-tvm",
+            "fm-bonds"
+          ],
+          "desc": "Central bank cuts rates 4%→2%: TVM, effect on stocks & bonds, which assets most rate-sensitive"
+        },
+        {
+          "label": "A2",
+          "marks": 5,
+          "topics": [
+            "fm-portfolio"
+          ],
+          "desc": "Idiosyncratic vs systematic risk, diversification"
+        },
+        {
+          "label": "A3",
+          "marks": 5,
+          "topics": [
+            "fm-capm"
+          ],
+          "desc": "What beta is"
+        },
+        {
+          "label": "A4",
+          "marks": 3,
+          "topics": [
+            "fm-goal"
+          ],
+          "desc": "Corporate governance and firm value"
+        },
+        {
+          "label": "B1",
+          "marks": 25,
+          "topics": [
+            "fm-capallow",
+            "fm-inflation",
+            "fm-npv-irr"
+          ],
+          "desc": "Product line: after-tax operating CFs in real terms, PV of capital-allowance tax savings, NPV, IRR/payback/PI vs NPV"
+        },
+        {
+          "label": "C1",
+          "marks": 25,
+          "topics": [
+            "fm-annuities",
+            "fm-rights"
+          ],
+          "desc": "PV of a pay rise (annuity), quarterly compounding + EAR, rights issue (TERP, value of a right)"
+        },
+        {
+          "label": "C2",
+          "marks": 25,
+          "topics": [
+            "fm-capm",
+            "fm-capstruct",
+            "fm-mm"
+          ],
+          "desc": "CAPM project decision, MM with tax values, WACC, MM no-tax relationship"
+        },
+        {
+          "label": "C3",
+          "marks": 25,
+          "topics": [
+            "fm-capstruct",
+            "fm-dividends"
+          ],
+          "desc": "MM/trade-off graph, payout channels, dividend incentives, target-payout dividend calc, levered vs unlevered EPS"
+        }
+      ]
+    },
+    {
+      "module": "FM",
+      "code": "IB1140",
+      "year": 2025,
+      "title": "Financial Management – January 2025",
+      "url": "https://warwick.ac.uk/services/exampapers/ib/2025/ib1140_exam-paper_january-2025.pdf",
+      "rubric": "All of A (5×5), B compulsory (25), 2 of 3 in C (25 each). Sub-parts given as % of the question; marks below converted to /25",
+      "questions": [
+        {
+          "label": "A1",
+          "marks": 5,
+          "topics": [
+            "fm-dividends"
+          ],
+          "desc": "Why firms may prefer share repurchases to dividends"
+        },
+        {
+          "label": "A2",
+          "marks": 5,
+          "topics": [
+            "fm-capstruct"
+          ],
+          "desc": "Trade-off theory"
+        },
+        {
+          "label": "A3",
+          "marks": 5,
+          "topics": [
+            "fm-tvm",
+            "fm-bonds"
+          ],
+          "desc": "Risk-free rate rise: effect on investment and bond prices"
+        },
+        {
+          "label": "A4",
+          "marks": 5,
+          "topics": [
+            "fm-portfolio"
+          ],
+          "desc": "Diversification and idiosyncratic risk"
+        },
+        {
+          "label": "A5",
+          "marks": 5,
+          "topics": [
+            "fm-emh"
+          ],
+          "desc": "Semi-strong and weak EMH"
+        },
+        {
+          "label": "B(a)",
+          "marks": 3.75,
+          "topics": [
+            "fm-tvm"
+          ],
+          "desc": "NPV with risk-neutral investors"
+        },
+        {
+          "label": "B(b)",
+          "marks": 5.0,
+          "topics": [
+            "fm-npv-irr"
+          ],
+          "desc": "IRR and NPV of mutually exclusive projects; conflict"
+        },
+        {
+          "label": "B(c)",
+          "marks": 5.0,
+          "topics": [
+            "fm-npv-irr"
+          ],
+          "desc": "Incremental cash flow IRR"
+        },
+        {
+          "label": "B(d)",
+          "marks": 3.75,
+          "topics": [
+            "fm-npv-irr"
+          ],
+          "desc": "NPV profiles graph"
+        },
+        {
+          "label": "B(e)",
+          "marks": 7.5,
+          "topics": [
+            "fm-rights"
+          ],
+          "desc": "2-for-3 rights issue: advice, underwriter, new shares, ex-rights price"
+        },
+        {
+          "label": "C1",
+          "marks": 25,
+          "topics": [
+            "fm-capallow",
+            "fm-eoq",
+            "fm-capm",
+            "fm-npv-irr",
+            "fm-inflation"
+          ],
+          "desc": "Incremental CFs with capital allowances & sunk cost, EOQ, beta, CAPM/SML, PI, real vs nominal"
+        },
+        {
+          "label": "C2",
+          "marks": 25,
+          "topics": [
+            "fm-mm",
+            "fm-capstruct",
+            "fm-ggm"
+          ],
+          "desc": "MM no tax & with tax, WACC, cost-of-capital graph, EPS & share price, levered vs unlevered EPS"
+        },
+        {
+          "label": "C3",
+          "marks": 25,
+          "topics": [
+            "fm-ggm",
+            "fm-dividends",
+            "fm-bonds",
+            "fm-annuities"
+          ],
+          "desc": "Gordon growth, non-constant dividends, target-payout dividend calc, signalling, zero-coupon bond + annuity"
+        }
+      ]
+    },
+    {
+      "module": "FM",
+      "code": "IB1140",
+      "year": 2024,
+      "title": "Financial Management – January 2024",
+      "url": "https://warwick.ac.uk/services/exampapers/ib/2024/ib1140_exam_paper_january_2024.pdf",
+      "rubric": "Old format: all of A (30), 3 of 4 in B (30 each, two 15-mark parts)",
+      "questions": [
+        {
+          "label": "A1",
+          "marks": 9,
+          "topics": [
+            "fm-emh"
+          ],
+          "desc": "Price reaction in an efficient market; random walk"
+        },
+        {
+          "label": "A2",
+          "marks": 6,
+          "topics": [
+            "fm-tvm",
+            "fm-annuities"
+          ],
+          "desc": "Lottery lump sum vs annuity"
+        },
+        {
+          "label": "A3",
+          "marks": 8,
+          "topics": [
+            "fm-capstruct",
+            "fm-rights"
+          ],
+          "desc": "Pecking order; private placement at a discount"
+        },
+        {
+          "label": "A4",
+          "marks": 7,
+          "topics": [
+            "fm-fx"
+          ],
+          "desc": "Covered interest rate parity, forward rate, GBP PV"
+        },
+        {
+          "label": "B1",
+          "marks": 30,
+          "topics": [
+            "fm-rights",
+            "fm-npv-irr",
+            "fm-annuities"
+          ],
+          "desc": "Rights issue terms, TERP, value of right; NPV/IRR graph, annuity IRR"
+        },
+        {
+          "label": "B2",
+          "marks": 30,
+          "topics": [
+            "fm-eoq",
+            "fm-inflation",
+            "fm-annuities"
+          ],
+          "desc": "EOQ with graph & capacity limit; project with growth then constant real CFs"
+        },
+        {
+          "label": "B3",
+          "marks": 30,
+          "topics": [
+            "fm-capm",
+            "fm-ggm",
+            "fm-capstruct"
+          ],
+          "desc": "CAPM cost of equity, Gordon growth g; MM 1963 values & EPS variability"
+        },
+        {
+          "label": "B4",
+          "marks": 30,
+          "topics": [
+            "fm-dividends",
+            "fm-capallow"
+          ],
+          "desc": "MM 1961 dividend irrelevance; reducing-balance capital allowances"
+        }
+      ]
+    },
+    {
+      "module": "ST",
+      "code": "IB1490",
+      "year": 2026,
+      "title": "Introduction to Statistics – January 2026",
+      "url": "https://warwick.ac.uk/services/exampapers/ib/2026/ib1490_exam-paper_january-2026-3.pdf",
+      "rubric": "3 compulsory questions, open book",
+      "questions": [
+        {
+          "label": "Q1",
+          "marks": 34,
+          "topics": [
+            "st-binpois",
+            "st-probability",
+            "st-approx"
+          ],
+          "desc": "Loan defaults: binomial, contingency independence, Poisson, normal approximation, risk comment"
+        },
+        {
+          "label": "Q2",
+          "marks": 34,
+          "topics": [
+            "st-ci",
+            "st-ttests",
+            "st-hyptest",
+            "st-samplesize",
+            "st-descriptive"
+          ],
+          "desc": "Audit times: t CI, two-sample t test, statistical vs practical significance, sample size for a proportion, skew"
+        },
+        {
+          "label": "Q3",
+          "marks": 32,
+          "topics": [
+            "st-regression"
+          ],
+          "desc": "Advertising vs sales regression: equation, R², slope test, adequacy"
+        }
+      ]
+    },
+    {
+      "module": "ST",
+      "code": "IB1490",
+      "year": 2025,
+      "title": "Introduction to Statistics – January 2025",
+      "url": "https://warwick.ac.uk/services/exampapers/ib/2025/ib1490_exam_paper_january_2025.pdf",
+      "rubric": "3 compulsory questions, open book",
+      "questions": [
+        {
+          "label": "Q1",
+          "marks": 33,
+          "topics": [
+            "st-binpois",
+            "st-approx",
+            "st-descriptive"
+          ],
+          "desc": "Purchases: Poisson, normal approx with continuity correction, five-number summary, histogram shape"
+        },
+        {
+          "label": "Q2",
+          "marks": 34,
+          "topics": [
+            "st-ci",
+            "st-descriptive",
+            "st-twoprop"
+          ],
+          "desc": "Satisfaction: 90% CI, box plots, two-proportion z test"
+        },
+        {
+          "label": "Q3",
+          "marks": 33,
+          "topics": [
+            "st-regression",
+            "st-correlation"
+          ],
+          "desc": "Satisfaction vs sales: scatter, regression equation, CI for slope, report"
+        }
+      ]
+    },
+    {
+      "module": "ST",
+      "code": "IB1490",
+      "year": 2024,
+      "title": "Introduction to Statistics – January 2024",
+      "url": "https://warwick.ac.uk/services/exampapers/ib/2024/ib1490_exam_paper_january_2024.pdf",
+      "rubric": "3 compulsory questions, open book",
+      "questions": [
+        {
+          "label": "Q1",
+          "marks": 37,
+          "topics": [
+            "st-descriptive",
+            "st-binpois",
+            "st-approx"
+          ],
+          "desc": "Call centre: distribution shape, compare samples, P(>20 calls), advice"
+        },
+        {
+          "label": "Q2",
+          "marks": 31,
+          "topics": [
+            "st-twoprop",
+            "st-ci",
+            "st-samplesize"
+          ],
+          "desc": "Satisfaction before/after training: two-proportion test, CI, consistency, sample size"
+        },
+        {
+          "label": "Q3",
+          "marks": 32,
+          "topics": [
+            "st-regression",
+            "st-correlation"
+          ],
+          "desc": "Handling time vs satisfaction: scatter, equation, report"
+        }
+      ]
+    },
+    {
+      "module": "ST",
+      "code": "IB1490",
+      "year": 2023,
+      "title": "Introduction to Statistics – January 2023",
+      "url": "https://warwick.ac.uk/services/exampapers/ib/2023/ib1490_exam_paper_january_2023.pdf",
+      "rubric": "3 compulsory questions (online open-book era). Q1 = 52 marks: two-sample test, sample size, box plots, contingency proportions, binomial…",
+      "questions": []
+    },
+    {
+      "module": "ST",
+      "code": "IB1490",
+      "year": 2022,
+      "title": "Introduction to Statistics – January 2022",
+      "url": "https://warwick.ac.uk/services/exampapers/ib/2022/ib1490_exam_paper_january_2022.pdf",
+      "rubric": "3 compulsory questions (online open-book era)",
+      "questions": []
+    },
+    {
+      "module": "FA",
+      "code": "IB1460",
+      "year": 2026,
+      "title": "Accounting for Business (IB1460) – January 2026 – use Q1–3A only",
+      "url": "https://warwick.ac.uk/services/exampapers/ib/2026/ib1460_exam-paper_january-2026-2.pdf",
+      "rubric": "Stand-in paper: Q3B onwards is management accounting, not on IB124",
+      "questions": [
+        {
+          "label": "Q1",
+          "marks": 20,
+          "topics": [
+            "fa-tb",
+            "fa-baddebts",
+            "fa-inventory",
+            "fa-depreciation",
+            "fa-accruals",
+            "fa-companies"
+          ],
+          "desc": "P&L from a trial balance with adjustments; profit vs operating cash flow"
+        },
+        {
+          "label": "Q2",
+          "marks": 20,
+          "topics": [
+            "fa-companies",
+            "fa-framework"
+          ],
+          "desc": "Statement of financial position; a limitation of accounting information"
+        },
+        {
+          "label": "Q3A",
+          "marks": 10,
+          "topics": [
+            "fa-ratios1",
+            "fa-ratios2"
+          ],
+          "desc": "ROCE, EPS, current ratio + investor commentary"
+        }
+      ]
+    },
+    {
+      "module": "FA",
+      "code": "IB1460",
+      "year": 2025,
+      "title": "Accounting for Business (IB1460) – January 2025 – use Q1–3A only",
+      "url": "https://warwick.ac.uk/services/exampapers/ib/2025/ib1460_exam_paper_january_2025.pdf",
+      "rubric": "Stand-in paper; check which questions are financial accounting before attempting",
+      "questions": []
+    },
+    {
+      "module": "FA",
+      "code": "IB1460",
+      "year": 2024,
+      "title": "Accounting for Business (IB1460) – January 2024 – use Q1–3A only",
+      "url": "https://warwick.ac.uk/services/exampapers/ib/2024/ib1460_exam_paper_january_2024.pdf",
+      "rubric": "Stand-in paper; check which questions are financial accounting before attempting",
+      "questions": []
+    }
+  ]
+}
